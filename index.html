@@ -350,13 +350,27 @@ loadProducts().then(data => {
 document.getElementById("registerForm")
 .addEventListener("submit", async function(event) {
 event.preventDefault();
-  const trader = {
-    name: document.getElementById("traderName").value,
-    business: document.getElementById("businessName").value,
-    phone: document.getElementById("traderPhone").value,
-    email: document.getElementById("traderEmail").value,
-    createdAt: new Date()
-  };
+  
+const trialStart = new Date();
+
+const trialEnd = new Date(
+  trialStart.getTime() + 30 * 24 * 60 * 60 * 1000
+);
+
+const trader = {
+  name: document.getElementById("traderName").value,
+  business: document.getElementById("businessName").value,
+  phone: document.getElementById("traderPhone").value,
+  email: document.getElementById("traderEmail").value,
+
+  createdAt: trialStart,
+  trialStartedAt: trialStart,
+  trialEndsAt: trialEnd,
+  subscriptionStatus: "trial",
+  monthlyFee: 10000,
+  paymentStatus: "not_paid"
+};
+
 
   try {
     await db.collection("traders").add(trader);
