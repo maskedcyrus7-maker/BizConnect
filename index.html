@@ -34,8 +34,7 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 </style>
 </head>
 <body>
-
-
+<script>
 async function displayProducts() {
   const productList = document.getElementById("productList");
 
@@ -110,16 +109,12 @@ async function loadProducts() {
     <p>Loading products...</p>
   </div>
 </section>
-
-<script>
-
-
 <main class="container">
 <h2>Explore Categories</h2>
 <div class="categories">
 <div class="category" onclick="choose('Electronics')">📱<br>Electronics</div>
 <div class="category" onclick="choose('Fashion')">👗<br>Fashion</div>
-<div class="category" onclick="choose('Agriculture')">🌾<br>Agriculture</div>
+<div class="category" onclick ="choose('Agriculture')">🌾<br>Agriculture</div>
 <div class="category" onclick="choose('Vehicles')">🚗<br>Vehicles</div>
 <div class="category" onclick="choose('Furniture')">🪑<br>Furniture</div>
 <div class="category" onclick="choose('Other')">📦<br>Other</div>
