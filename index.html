@@ -340,7 +340,12 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-displayProducts();
+loadProducts().then(data => {
+  products = data;
+  renderProducts();
+}).catch(error => {
+  console.error("Marketplace error:", error);
+});
 
 document.getElementById("registerForm")
 .addEventListener("submit", async function(event) {
