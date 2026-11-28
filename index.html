@@ -340,6 +340,7 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+displayProducts();
 
 document.getElementById("registerForm")
 .addEventListener("submit", async function(event) {
