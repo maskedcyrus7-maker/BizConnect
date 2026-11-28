@@ -79,7 +79,6 @@ async function displayProducts() {
       "<p>Could not load products. Check Firebase connection.</p>";
   }
 }
-
 async function loadProducts() {
   try {
     const snapshot = await db.collection("products").get();
@@ -242,15 +241,6 @@ async function loadProducts() {
   } catch (error) {
     console.error("Could not load products:", error);
     return [];
-  }
-}
-
-
-  } catch (error) {
-    console.error("Firebase error:", error);
-    alert("Could not upload product: " + error.message);
-
-    return false;
   }
 }
 
