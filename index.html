@@ -80,6 +80,21 @@ async function displayProducts() {
   }
 }
 
+async function loadProducts() {
+  try {
+    const snapshot = await db.collection("products").get();
+
+    return snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+  } catch (error) {
+    console.error("Firebase loading error:", error);
+    throw error;
+  }
+}
+
 
 </script>
 
