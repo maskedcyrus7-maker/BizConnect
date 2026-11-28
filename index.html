@@ -45,9 +45,7 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 </section>
 
 <script>
-async function displayProducts() {
-  const productList = document.getElementById("productList");
-  
+
 async function displayProducts() {
   const productList = document.getElementById("productList");
 
@@ -58,7 +56,7 @@ async function displayProducts() {
 
     productList.innerHTML = "";
 
-    if (products.length === 0) {
+    if (!products || products.length === 0) {
       productList.innerHTML = "<p>No products available yet.</p>";
       return;
     }
@@ -76,10 +74,12 @@ async function displayProducts() {
     });
 
   } catch (error) {
-    console.error(error);
-    productList.innerHTML = "<p>Could not load products. Check Firebase connection.</p>";
+    console.error("Product loading error:", error);
+    productList.innerHTML =
+      "<p>Could not load products. Check Firebase connection.</p>";
   }
 }
+
 
 </script>
 
