@@ -219,11 +219,10 @@ async function saveProducts(product) {
   }
 }
 
+
 async function loadProducts() {
   try {
-    const snapshot = await db.collection("products")
-      .orderBy("createdAt", "desc")
-      .get();
+    const snapshot = await db.collection("products").get();
 
     let products = [];
 
@@ -234,15 +233,16 @@ async function loadProducts() {
       });
     });
 
-    console.log("BizConnect products:", products);
+    console.log("Products found:", products);
 
     return products;
 
   } catch (error) {
-    console.error("Could not load products:", error);
-    return [];
+    console.error("Firebase loading error:", error);
+    throw error;
   }
 }
+
 
 function choose(category){
 document.getElementById("filter").value=category;
