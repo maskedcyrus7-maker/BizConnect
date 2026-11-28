@@ -415,18 +415,6 @@ document.getElementById("registerForm")
     alert("Registration failed: " + error.message);
   }
 });
-
-
-
-  try {
-    await db.collection("traders").add(trader);
-    console.log("Trader saved online!");
-alert("Welcome to BizConnect! Registration successful.");
-this.reset();
-  } catch(error) {
-    console.error("Firebase error:", error);
-  }
-});
 </script>
 </body>
 </html>
