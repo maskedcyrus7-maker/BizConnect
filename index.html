@@ -213,10 +213,44 @@ async function loadProducts() {
 
 let products = JSON.parse(localStorage.getItem("bizProducts") || "[]");
 
+
 async function saveProducts(product) {
   try {
+    const traderId = localStorage.getItem("bizTraderId");
+
+    if (!traderId) {
+      alert("Please register as a trader before uploading products.");
+      return false;
+    }
+
+    const traderDoc = await db.collection("traders")
+      .doc(traderId)
+      .get();
+
+    if (!traderDoc.exists) {
+      alert("Trader account not found. Please register again.");
+      return false;
+    }
+
+    const trader = traderDoc.data();
+
+    const trialEnd = trader.trialEndsAt.toDate
+      ? trader.trialEndsAt.toDate()
+      : new Date(trader.trialEndsAt);
+
+    const trialActive = new Date() < trialEnd;
+    const paid = trader.paymentStatus === "paid";
+
+    if (!trialActive && !paid) {
+      alert("Your free trial has expired. Please subscribe for UGX 10,000 per month.");
+      return false;
+    }
+
     await db.collection("products").add({
       ...product,
+      traderId: traderId,
+      traderEmail: trader.email,
+      businessName: trader.business,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
@@ -226,10 +260,11 @@ async function saveProducts(product) {
 
   } catch (error) {
     console.error("Upload failed:", error);
-    alert("Product upload failed. Please try again.");
+    alert("Product upload failed: " + error.message);
     return false;
   }
 }
+
 
 
 async function loadProducts() {
