@@ -384,7 +384,10 @@ document.getElementById("registerForm")
   };
 
   try {
-    await db.collection("traders").add(trader);
+    const traderRef = await db.collection("traders").add(trader);
+
+localStorage.setItem("bizTraderId", traderRef.id);
+localStorage.setItem("bizTraderEmail", trader.email);
 
     const daysLeft = Math.ceil(
       (trialEnd - new Date()) / (1000 * 60 * 60 * 24)
