@@ -371,12 +371,23 @@ const product = {
 async function uploadProductImages() {
   const files = document.getElementById("productImage").files;
   const imageUrls = [];
+if (files.length > 5) {
+  throw new Error("You can upload a maximum of 5 images.");
+}
 
   if (!files.length) {
     return imageUrls;
   }
 
   for (const file of files) {
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Only image files are allowed.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Each image must be below 5MB.");
+  }
     const formData = new FormData();
 
     formData.append("file", file);
@@ -402,7 +413,22 @@ async function uploadProductImages() {
 }
 
 
+  try {
+  product.images = await uploadProductImages();
+  product.image = product.images[0] || "";
+
   const saved = await saveProducts(product);
+
+  if (saved) {
+    products.unshift(product);
+    localStorage.setItem("bizProducts", JSON.stringify(products));
+    this.reset();
+    renderProducts();
+  }
+
+} catch (error) {
+  alert("Product upload failed: " + error.message);
+}
 
   if (saved) {
     products.unshift(product);
