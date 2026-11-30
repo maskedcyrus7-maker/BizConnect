@@ -170,7 +170,7 @@ async function loadProducts() {
     <p>Loading products...</p>
   </div>
 </section>
-<main class="container">
+<main id="marketplacePage" class="container" style="display:none;">
 <h2>Explore Categories</h2>
 <div class="categories">
 <div class="category" onclick="choose('Electronics')">📱<br>Electronics</div>
@@ -625,7 +625,11 @@ async function loginTrader() {
 
     alert("Welcome back to BizConnect!");
 
-    window.location.reload();
+    document.getElementById("loginPage").style.display = "none";
+document.getElementById("welcomePage").style.display = "none";
+document.getElementById("marketplacePage").style.display = "block";
+
+renderProducts();
 
   } catch (error) {
     alert("Sign in failed: " + error.message);
