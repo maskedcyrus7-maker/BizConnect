@@ -541,35 +541,7 @@ document.getElementById("registerForm")
 });
 
 
-  try {
-    const traderRef = await db.collection("traders").add(trader);
-
-localStorage.setItem("bizTraderId", traderRef.id);
-localStorage.setItem("bizTraderEmail", trader.email);
-
-    const daysLeft = Math.ceil(
-      (trialEnd - new Date()) / (1000 * 60 * 60 * 24)
-    );
-
-    document.getElementById("trialStatus").textContent =
-      "Free Trial Active";
-
-    document.getElementById("trialDays").textContent =
-      daysLeft + " days remaining. Expires: " +
-      trialEnd.toLocaleDateString();
-
-    document.getElementById("paymentStatus").textContent =
-      "Payment status: Not paid";
-
-    alert("Welcome to BizConnect! Your 30-day free trial has started.");
-
-    this.reset();
-
-  } catch(error) {
-    console.error("Firebase error:", error);
-    alert("Registration failed: " + error.message);
-  }
-});
+  
 </script>
 </body>
 </html>
