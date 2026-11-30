@@ -34,6 +34,45 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 </style>
 </head>
 <body>
+<div id="welcomePage" style="
+background:#071A43;
+color:white;
+text-align:center;
+padding:30px 15px;
+min-height:85vh;
+">
+
+<h1 style="color:#ff7900;">BizConnect</h1>
+
+<h2>Welcome to BizConnect</h2>
+
+<p>BUY • SELL • GROW TOGETHER</p>
+
+<button onclick="showSignIn()" style="
+background:#ff7900;
+color:white;
+padding:15px 40px;
+border:none;
+border-radius:10px;
+font-size:18px;
+">
+SIGN IN
+</button>
+
+<br><br>
+
+<button onclick="showRegister()" style="
+background:white;
+color:#071A43;
+padding:15px 40px;
+border:none;
+border-radius:10px;
+font-size:18px;
+">
+CREATE ACCOUNT
+</button>
+
+</div>
 <script>
 async function displayProducts() {
   const productList = document.getElementById("productList");
@@ -155,7 +194,7 @@ async function loadProducts() {
 
   <p id="paymentStatus">Payment status: Not paid</p>
 </section>
-
+<div id="registerPage" style="display:none;">
 <section class="panel" id="register">
 <h2>Become a BizConnect Trader</h2>
 <p>Register your business and connect with potential customers.</p>
@@ -178,6 +217,7 @@ async function loadProducts() {
 >
 <button class="btn" type="submit">Create Trader Account</button>
 </form>
+</div>
 <p class="small">Prototype registration: information is saved only on this device.</p>
 </section>
 
@@ -542,7 +582,14 @@ document.getElementById("registerForm")
 });
 
 
-  
+ function showRegister() {
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("registerPage").style.display = "block";
+}
+
+function showSignIn() {
+  alert("Welcome back to BizConnect! Sign-in page coming next.");
+} 
 </script>
 </body>
 </html>
