@@ -615,6 +615,27 @@ function showSignIn() {
 
   document.getElementById("loginPage").style.display = "block";
 }
+async function loginTrader() {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    const userCredential =
+      await auth.signInWithEmailAndPassword(email, password);
+
+    alert("Welcome back to BizConnect!");
+
+    window.location.reload();
+
+  } catch (error) {
+    alert("Sign in failed: " + error.message);
+  }
+}
+
+function showHome() {
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("welcomePage").style.display = "block";
+}
 </script>
 </body>
 </html>
