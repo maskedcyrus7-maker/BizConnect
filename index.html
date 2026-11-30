@@ -318,10 +318,13 @@ p.description.toLowerCase().includes(search))
 shown++;
 let card=document.createElement("div");
 card.className="product";
-
 let img=document.createElement("img");
-img.src=p.image||"https://placehold.co/400x250?text=BizConnect";
-img.alt=p.name;
+
+img.src = p.images && p.images.length
+  ? p.images[0]
+  : p.image || "https://placehold.co/400x250?text=BizConnect";
+
+img.alt = p.name;
 
 let name=document.createElement("h3");
 name.textContent=p.name;
