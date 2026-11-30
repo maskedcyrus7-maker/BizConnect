@@ -73,6 +73,28 @@ CREATE ACCOUNT
 </button>
 
 </div>
+<div id="loginPage" style="display:none; padding:25px; text-align:center;">
+
+<h2>Welcome Back</h2>
+<h3>Sign in to BizConnect</h3>
+
+<input type="email" id="loginEmail"
+placeholder="Enter your email" required>
+
+<br><br>
+
+<input type="password" id="loginPassword"
+placeholder="Enter your password" required>
+
+<br><br>
+
+<button onclick="loginTrader()">SIGN IN</button>
+
+<br><br>
+
+<button onclick="showHome()">BACK</button>
+
+</div>
 <script>
 async function displayProducts() {
   const productList = document.getElementById("productList");
@@ -588,8 +610,11 @@ document.getElementById("registerForm")
 }
 
 function showSignIn() {
-  alert("Welcome back to BizConnect! Sign-in page coming next.");
-} 
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("registerPage").style.display = "none";
+
+  document.getElementById("loginPage").style.display = "block";
+}
 </script>
 </body>
 </html>
