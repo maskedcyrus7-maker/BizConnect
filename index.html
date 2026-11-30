@@ -189,9 +189,15 @@ async function loadProducts() {
 <option>Vehicles</option>
 <option>Furniture</option>
 <option>Other</option>
-</select>
-<label>Product image URL (optional)</label>
-<input id="productImage" placeholder="Paste an image URL">
+
+<label>Product Images</label>
+<input
+  type="file"
+  id="productImage"
+  accept="image/*"
+  multiple
+>
+
 <label>WhatsApp number</label>
 <input id="productPhone" required placeholder="2567XXXXXXXX">
 <label>Product description</label>
