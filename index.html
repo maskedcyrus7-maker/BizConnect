@@ -168,7 +168,15 @@ async function loadProducts() {
 <input id="traderPhone" required placeholder="2567XXXXXXXX">
 <label>Email address</label>
 <input id="traderEmail" type="email" required placeholder="Your email">
-<button class="btn" type="submit">Register interest</button>
+<label>Password</label>
+<input
+  id="traderPassword"
+  type="password"
+  required
+  minlength="8"
+  placeholder="Create a password (minimum 8 characters)"
+>
+<button class="btn" type="submit">Create Trader Account</button>
 </form>
 <p class="small">Prototype registration: information is saved only on this device.</p>
 </section>
