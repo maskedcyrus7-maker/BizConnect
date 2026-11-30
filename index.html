@@ -476,28 +476,70 @@ loadProducts().then(data => {
 });
 
 
+
 document.getElementById("registerForm")
 .addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const trialStart = new Date();
+  const name = document.getElementById("traderName").value.trim();
+  const business = document.getElementById("businessName").value.trim();
+  const phone = document.getElementById("traderPhone").value.trim();
+  const email = document.getElementById("traderEmail").value.trim();
+  const password = document.getElementById("traderPassword").value;
 
-  const trialEnd = new Date(
-    trialStart.getTime() + 30 * 24 * 60 * 60 * 1000
-  );
+  try {
+    // Create Firebase account
+    const userCredential =
+      await auth.createUserWithEmailAndPassword(email, password);
 
-  const trader = {
-    name: document.getElementById("traderName").value,
-    business: document.getElementById("businessName").value,
-    phone: document.getElementById("traderPhone").value,
-    email: document.getElementById("traderEmail").value,
-    createdAt: trialStart,
-    trialStartedAt: trialStart,
-    trialEndsAt: trialEnd,
-    subscriptionStatus: "trial",
-    monthlyFee: 10000,
-    paymentStatus: "not_paid"
-  };
+    const user = userCredential.user;
+
+    const trialStart = new Date();
+
+    const trialEnd = new Date(
+      trialStart.getTime() + 30 * 24 * 60 * 60 * 1000
+    );
+
+    const trader = {
+      uid: user.uid,
+      name: name,
+      business: business,
+      phone: phone,
+      email: email,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      trialStartedAt: trialStart,
+      trialEndsAt: trialEnd,
+      subscriptionStatus: "trial",
+      monthlyFee: 10000,
+      paymentStatus: "not_paid"
+    };
+
+    // Save trader under their Firebase UID
+    await db.collection("traders").doc(user.uid).set(trader);
+
+    localStorage.setItem("bizTraderId", user.uid);
+    localStorage.setItem("bizTraderEmail", email);
+
+    document.getElementById("trialStatus").textContent =
+      "Free Trial Active";
+
+    document.getElementById("trialDays").textContent =
+      "30 days remaining. Expires: " +
+      trialEnd.toLocaleDateString();
+
+    document.getElementById("paymentStatus").textContent =
+      "Payment status: Not paid";
+
+    alert("Welcome to BizConnect! Your account is ready. Your 30-day free trial has started.");
+
+    this.reset();
+
+  } catch(error) {
+    console.error("Registration error:", error);
+    alert("Registration failed: " + error.message);
+  }
+});
+
 
   try {
     const traderRef = await db.collection("traders").add(trader);
