@@ -637,26 +637,76 @@ function showSignIn() {
 
   document.getElementById("loginPage").style.display = "block";
 }
+
 async function loginTrader() {
-  const email = document.getElementById("loginEmail").value;
+  const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
   try {
     const userCredential =
       await auth.signInWithEmailAndPassword(email, password);
 
+    const user = userCredential.user;
+
+    // Retrieve trader information from Firestore
+    const traderDoc = await db.collection("traders")
+      .doc(user.uid)
+      .get();
+
+    if (!traderDoc.exists) {
+      alert("Trader account not found. Please contact support.");
+      return;
+    }
+
+    const trader = traderDoc.data();
+
+    // Update subscription information
+    document.getElementById("trialStatus").textContent =
+      "BizConnect Trader - Free Trial";
+
+    const trialEndValue = trader.trialEndsAt;
+
+    const trialEnd = trialEndValue.toDate
+      ? trialEndValue.toDate()
+      : new Date(trialEndValue);
+
+    const paid = trader.paymentStatus === "paid";
+
+    if (paid) {
+      document.getElementById("trialDays").textContent =
+        "Subscription payment confirmed.";
+
+    } else {
+      const remaining = Math.max(
+        0,
+        Math.ceil((trialEnd.getTime() - Date.now()) /
+        (1000 * 60 * 60 * 24))
+      );
+
+      document.getElementById("trialDays").textContent =
+        remaining > 0
+          ? remaining + " days remaining. Expires: " +
+            trialEnd.toLocaleDateString()
+          : "Your free trial has expired.";
+    }
+
+    document.getElementById("paymentStatus").textContent =
+      "Payment status: " +
+      (paid ? "Paid" : "Not paid");
+
     alert("Welcome back to BizConnect!");
 
     document.getElementById("loginPage").style.display = "none";
-document.getElementById("welcomePage").style.display = "none";
-document.getElementById("marketplacePage").style.display = "block";
+    document.getElementById("welcomePage").style.display = "none";
+    document.getElementById("marketplacePage").style.display = "block";
 
-renderProducts();
+    renderProducts();
 
   } catch (error) {
     alert("Sign in failed: " + error.message);
   }
 }
+
 
 function showHome() {
   document.getElementById("loginPage").style.display = "none";
