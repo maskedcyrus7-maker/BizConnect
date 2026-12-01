@@ -746,33 +746,4 @@ async function loginTrader() {
 
       document.getElementById("trialDays").textContent =
         remaining > 0
-          ? remaining + " days remaining. Expires: " +
-            trialEnd.toLocaleDateString()
-          : "Your free trial has expired.";
-    }
-
-    document.getElementById("paymentStatus").textContent =
-      "Payment status: " +
-      (paid ? "Paid" : "Not paid");
-
-    alert("Welcome back to BizConnect!");
-
-    document.getElementById("loginPage").style.display = "none";
-    document.getElementById("welcomePage").style.display = "none";
-    document.getElementById("marketplacePage").style.display = "block";
-
-    renderProducts();
-
-  } catch (error) {
-    alert("Sign in failed: " + error.message);
-  }
-}
-
-
-function showHome() {
-  document.getElementById("loginPage").style.display = "none";
-  document.getElementById("welcomePage").style.display = "block";
-}
-</script>
-</body>
-</html>
+          ? remai
