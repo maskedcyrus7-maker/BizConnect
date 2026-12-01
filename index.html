@@ -395,55 +395,98 @@ renderProducts();
 document.getElementById("market").scrollIntoView();
 }
 
-function renderProducts(){
-let search=document.getElementById("search").value.toLowerCase();
-let category=document.getElementById("filter").value;
-let list=document.getElementById("products");
-list.innerHTML="";
-let shown=0;
 
-products.filter(p=>
-(!category||p.category===category)&&
-(p.name.toLowerCase().includes(search)||
-p.description.toLowerCase().includes(search))
-).forEach(p=>{
-shown++;
-let card=document.createElement("div");
-card.className="product";
-let img=document.createElement("img");
+async function renderProducts() {
+  const list =
+    document.getElementById("products") ||
+    document.getElementById("productList");
 
-img.src = p.images && p.images.length
-  ? p.images[0]
-  : p.image || "https://placehold.co/400x250?text=BizConnect";
+  if (!list) {
+    console.error("Marketplace product container not found.");
+    return;
+  }
 
-img.alt = p.name;
+  list.innerHTML = "<p>Loading products...</p>";
 
-let name=document.createElement("h3");
-name.textContent=p.name;
+  try {
+    const products = await loadProducts();
 
-let price=document.createElement("p");
-price.className="price";
-price.textContent=p.price;
+    const searchInput = document.getElementById("search");
+    const filterInput = document.getElementById("filter");
 
-let cat=document.createElement("p");
-cat.textContent=p.category;
+    const search = searchInput
+      ? searchInput.value.toLowerCase()
+      : "";
 
-let desc=document.createElement("p");
-desc.textContent=p.description;
+    const category = filterInput
+      ? filterInput.value
+      : "";
 
-let contact=document.createElement("a");
-contact.className="whatsapp";
-contact.textContent="Contact Trader on WhatsApp";
-contact.href="https://wa.me/"+p.phone.replace(/\D/g,"");
-contact.target="_blank";
+    list.innerHTML = "";
+    let shown = 0;
 
-card.append(img,name,price,cat,desc,contact);
-list.appendChild(card);
-});
+    products.filter(p =>
+      (!category || p.category === category) &&
+      (
+        (p.name || "").toLowerCase().includes(search) ||
+        (p.description || "").toLowerCase().includes(search)
+      )
+    ).forEach(p => {
+      shown++;
 
-document.getElementById("empty").textContent=
-shown?"":"No products yet. Be the first to post!";
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const img = document.createElement("img");
+
+      img.src = p.images && p.images.length
+        ? p.images[0]
+        : p.image || "https://placehold.co/400x250?text=BizConnect";
+
+      img.alt = p.name || "Product";
+
+      const name = document.createElement("h3");
+      name.textContent = p.name || "Product";
+
+      const price = document.createElement("p");
+      price.className = "price";
+      price.textContent = p.price || "Contact seller";
+
+      const cat = document.createElement("p");
+      cat.textContent = p.category || "";
+
+      const desc = document.createElement("p");
+      desc.textContent = p.description || "";
+
+      card.append(img, name, price, cat, desc);
+
+      if (p.phone) {
+        const contact = document.createElement("a");
+        contact.className = "whatsapp";
+        contact.textContent = "Contact Trader on WhatsApp";
+        contact.href = "https://wa.me/" + p.phone.replace(/\D/g, "");
+        contact.target = "_blank";
+        card.appendChild(contact);
+      }
+
+      list.appendChild(card);
+    });
+
+    const empty = document.getElementById("empty");
+
+    if (empty) {
+      empty.textContent = shown
+        ? ""
+        : "No products yet. Be the first to post!";
+    }
+
+  } catch (error) {
+    console.error("Product loading failed:", error);
+    list.innerHTML =
+      "<p>Unable to load products. Please refresh and try again.</p>";
+  }
 }
+
 
 
 document.getElementById("productForm").addEventListener("submit", async function(e){
