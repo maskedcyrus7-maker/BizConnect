@@ -388,6 +388,24 @@ async function loadProducts() {
   }
 }
 
+async function loadProducts() {
+  try {
+    const snapshot = await db.collection("products").get();
+
+    return snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+  } catch (error) {
+    console.error("Firebase loading error:", error);
+    throw error;
+  }
+}
+
+// PASTE THE COMPLETE renderProducts() FUNCTION HERE
+
+
 
 function choose(category){
 document.getElementById("filter").value=category;
