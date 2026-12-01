@@ -114,11 +114,18 @@ async function displayProducts() {
     products.forEach(product => {
       const item = document.createElement("div");
 
-      item.innerHTML = `
-        <h3>${product.name || "Product"}</h3>
-        <p>${product.description || ""}</p>
-        <p>Price: ${product.price || "Contact seller"}</p>
-      `;
+     const name = document.createElement("h3");
+name.textContent = product.name || "Product";
+
+const description = document.createElement("p");
+description.textContent = product.description || "";
+
+const price = document.createElement("p");
+price.textContent = "Price: " + (product.price || "Contact seller");
+
+item.appendChild(name);
+item.appendChild(description);
+item.appendChild(price);
 
       productList.appendChild(item);
     });
