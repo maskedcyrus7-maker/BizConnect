@@ -299,10 +299,14 @@ let products = JSON.parse(localStorage.getItem("bizProducts") || "[]");
 
 async function saveProducts(product) {
   try {
-    const traderId = localStorage.getItem("bizTraderId");
+    const user = firebase.auth().currentUser;
 
-    if (!traderId) {
-      alert("Please register as a trader before uploading products.");
+if (!user) {
+  alert("Please sign in before uploading products.");
+  return;
+}
+
+const traderId = user.uid;
       return false;
     }
 
