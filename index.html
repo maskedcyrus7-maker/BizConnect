@@ -346,12 +346,11 @@ if (!trialActive && !paid) {
 }
 
     await db.collection("products").add({
-      ...product,
-      traderId: traderId,
-      traderEmail: trader.email,
-      businessName: trader.business,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+  ...product,
+  traderId: traderId,
+  businessName: trader.business,
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+});
 
     alert("Product successfully uploaded to BizConnect!");
 
