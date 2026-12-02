@@ -352,35 +352,6 @@ if (!trialActive && !paid) {
   }  
 }  
   
-  
-  
-async function loadProducts() {  
-  try {  
-    const snapshot = await db.collection("products").get();  
-  
-    let products = [];  
-  
-    snapshot.forEach((doc) => {  
-      products.push({  
-        id: doc.id,  
-        ...doc.data()  
-      });  
-    });  
-  
-    console.log("Products found:", products);  
-  
-    return products;  
-  
-  } catch (error) {  
-    console.error("Firebase loading error:", error);  
-    throw error;  
-  }  
-}  
-  
- 
-  
-  
-  
 function choose(category){  
 document.getElementById("filter").value=category;  
 renderProducts();  
