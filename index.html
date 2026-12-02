@@ -214,37 +214,6 @@ throw error;
 </div>  
 <p class="small">Prototype registration: information is saved only on this device.</p>  
 
-<div id="loginPage" style="display:none;">
-  <h2>Welcome Back to BizConnect</h2>
-  <p>Sign in to access your business account.</p>
-
-  <form onsubmit="event.preventDefault(); loginTrader();">
-    <label>Email address</label>
-    <input
-      id="loginEmail"
-      type="email"
-      required
-      placeholder="Enter your email"
-    >
-
-    <label>Password</label>
-    <input
-      id="loginPassword"
-      type="password"
-      required
-      placeholder="Enter your password"
-    >
-
-    <button class="btn" type="submit">
-      Sign In
-    </button>
-  </form>
-
-  <button type="button" onclick="showHome()">
-    Back to Welcome
-  </button>
-</div>
-
 </section>  <section class="panel" id="post">  
 <h2>Post a Product</h2>  
 <form id="productForm">  
@@ -356,9 +325,8 @@ document.getElementById("market").scrollIntoView();
 }  
   
   window.renderProducts = async function () {
-  const list =  
-    document.getElementById("products") ||  
-    document.getElementById("productList");  
+ const list = 
+document.getElementById("productList");
   
   if (!list) {  
     console.error("Marketplace product container not found.");  
@@ -517,7 +485,7 @@ if (files.length > 5) {
     products.unshift(product);  
     localStorage.setItem("bizProducts", JSON.stringify(products));  
     this.reset();  
-    renderProducts();  
+    window.renderProducts();
   }  
   
 } catch (error) {  
@@ -546,7 +514,7 @@ const auth = firebase.auth();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);  
 const db = firebase.firestore();  
 
-renderProducts();  
+window.renderProducts();
  </script>
   
  <script>
@@ -685,11 +653,12 @@ alert("Sign in button is working!");
   
     alert("Welcome back to BizConnect!");  
   
-    document.getElementById("loginPage").style.display = "none";  
-    document.getElementById("welcomePage").style.display = "none";  
-    document.getElementById("marketplacePage").style.display = "block";  
-  
-    window.renderProducts();
+    document.getElementById("loginPage").style.display = "none";
+document.getElementById("welcomePage").style.display = "none";
+document.getElementById("appPage").style.display = "block";
+document.getElementById("marketplacePage").style.display = "block";
+
+displayProducts();
   
   } catch (error) {  
     alert("Sign in failed: " + error.message);  
