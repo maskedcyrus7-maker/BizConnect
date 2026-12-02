@@ -348,25 +348,6 @@ async function saveProducts(product) {
     return false;
   }
 }
-
-  
-    await db.collection("products").add({  
-  ...product,  
-  traderId: traderId,  
-  businessName: trader.business,  
-  createdAt: firebase.firestore.FieldValue.serverTimestamp()  
-});  
-  
-    alert("Product successfully uploaded to BizConnect!");  
-  
-    return true;  
-  
-  } catch (error) {  
-    console.error("Upload failed:", error);  
-    alert("Product upload failed: " + error.message);  
-    return false;  
-  }  
-}  
   
 function choose(category){  
 document.getElementById("filter").value=category;  
