@@ -553,7 +553,6 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 const db = firebase.firestore();  
 loadProducts().then(data => {  
   products = data;  
-  renderProducts();  
 }).catch(error => {  
   console.error("Marketplace error:", error);  
 });  
