@@ -524,13 +524,6 @@ if (files.length > 5) {
 } catch (error) {  
   alert("Product upload failed: " + error.message);  
 }  
-  
-  if (saved) {  
-    products.unshift(product);  
-    localStorage.setItem("bizProducts", JSON.stringify(products));  
-    this.reset();  
-    renderProducts();  
-  }  
 });  
   
 renderProducts();  
