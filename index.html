@@ -358,8 +358,7 @@ renderProducts();
 document.getElementById("market").scrollIntoView();  
 }  
   
-  
-async function renderProducts() {  
+  window.renderProducts = async function () {
   const list =  
     document.getElementById("products") ||  
     document.getElementById("productList");  
@@ -367,7 +366,7 @@ async function renderProducts() {
   if (!list) {  
     console.error("Marketplace product container not found.");  
     return;  
-  }  
+  };
   
   list.innerHTML = "<p>Loading products...</p>";  
   
@@ -693,7 +692,7 @@ alert("Sign in button is working!");
     document.getElementById("welcomePage").style.display = "none";  
     document.getElementById("marketplacePage").style.display = "block";  
   
-    renderProducts();  
+    window.renderProducts();
   
   } catch (error) {  
     alert("Sign in failed: " + error.message);  
