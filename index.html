@@ -221,7 +221,9 @@ throw error;
 </header>  <section class="hero" id="home">  
 <h1>Connect. Trade. Grow.</h1>  
 <p>Your marketplace for discovering products, connecting with traders and growing businesses.</p>  
-<a class="btn" href="#market">Explore Marketplace</a>  
+<a class="btn" href="#" onclick="browseMarketplace(); return false;">
+  Explore Marketplace
+</a>
 <a class="btn" href="#register">Join BizConnect</a> 
 <a class="btn" href="#referral">
   🤝 Refer a Trader
@@ -795,7 +797,13 @@ function showSignIn() {
 
   document.getElementById("loginPage").style.display = "block";
 }
+function browseMarketplace() {
+  document.getElementById("welcomePage").style.display = "none";
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("registerPage").style.display = "none";
 
+  document.getElementById("marketplacePage").style.display = "block";
+}
   
 async function loginTrader() {  
 alert("Sign in button is working!");
