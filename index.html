@@ -221,7 +221,10 @@ throw error;
 <h1>Connect. Trade. Grow.</h1>  
 <p>Your marketplace for discovering products, connecting with traders and growing businesses.</p>  
 <a class="btn" href="#market">Explore Marketplace</a>  
-<a class="btn" href="#register">Join BizConnect</a>  
+<a class="btn" href="#register">Join BizConnect</a> 
+<a class="btn" href="#referral">
+  🤝 Refer a Trader
+</a> 
 </section>  
 <!-- BIZCONNECT MARKETPLACE PRODUCTS -->
 <section id="products" class="container">
@@ -332,7 +335,32 @@ multiple
 <textarea id="productDescription" rows="3" placeholder="Describe your product"></textarea>  <button class="btn" type="submit">Publish product</button>
 
 </form>  </section>  
-</main>  <footer>  
+</main>
+
+<section id="referral" class="container panel">
+  <h2>🤝 Refer a Trader</h2>
+  <p>Connect customers with traders who have the products they need.</p>
+
+  <form id="referralForm">
+
+    <label>Customer name</label>
+    <input id="referralCustomer" required placeholder="Customer name">
+
+    <label>Customer phone number</label>
+    <input id="referralPhone" required placeholder="2567XXXXXXXX">
+
+    <label>Product needed</label>
+    <input id="referralProduct" required placeholder="What does the customer need?">
+
+    <label>Recommended trader</label>
+    <input id="referralTrader" required placeholder="Trader or business name">
+
+    <button class="btn" type="submit">Submit Referral</button>
+
+  </form>
+</section>
+
+<footer>
 <h2 style="color:white">BizConnect</h2>  
 <p>Connecting traders. Creating opportunities.</p>  
 <p>Starting in Uganda, connecting the world.</p>  
