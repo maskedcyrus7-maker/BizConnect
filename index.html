@@ -87,6 +87,18 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 .search-box:focus-within{
   border-color:#1769e0;
 }
+.business-name {
+  font-weight: bold;
+  color: #075e54;
+  font-size: 14px;
+  margin: 8px 0 4px;
+}
+
+.product-location {
+  color: #777;
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
 </style>
 
 </head>  
@@ -453,7 +465,15 @@ document.getElementById("productList");
       const desc = document.createElement("p");  
       desc.textContent = p.description || "";  
   
-      card.append(img, name, price, cat, desc);  
+      const business = document.createElement("p");
+business.className = "business-name";
+business.textContent = "Seller: " + (p.businessName || "BizConnect Trader");
+
+const location = document.createElement("p");
+location.className = "product-location";
+location.textContent = "Location: " + (p.location || "Uganda");
+
+card.append(img, name, price, cat, desc, business, location);
   
       if (p.phone) {  
         const contact = document.createElement("a");  
