@@ -678,6 +678,41 @@ product.videos = await uploadProductVideos();
 }  
 });   
 </script>
+
+document.getElementById("referralForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const user = firebase.auth().currentUser;
+
+  const referral = {
+    customerName: document.getElementById("referralCustomer").value.trim(),
+    customerPhone: document.getElementById("referralPhone").value.trim(),
+    productNeeded: document.getElementById("referralProduct").value.trim(),
+    recommendedTrader: document.getElementById("referralTrader").value.trim(),
+
+    referringTraderId: user ? user.uid : null,
+
+    status: "pending",
+    commissionRate: 0.05,
+    commissionStatus: "not_earned",
+    saleVerified: false,
+
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    await db.collection("referrals").add(referral);
+
+    alert("Referral successfully submitted to BizConnect!");
+
+    this.reset();
+
+  } catch (error) {
+    console.error("Referral submission failed:", error);
+    alert("Referral failed: " + error.message);
+  }
+});
+
 <!-- Firebase connection -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 
