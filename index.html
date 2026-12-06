@@ -317,6 +317,13 @@ accept="image/*"
 multiple
 
 > 
+<label>Product Videos (Optional)</label>
+<input
+  type="file"
+  id="productVideo"
+  accept="video/*"
+  multiple
+>
 
 <label>WhatsApp number</label>
 <input id="productPhone" required placeholder="2567XXXXXXXX">
@@ -451,6 +458,26 @@ document.getElementById("productList");
         : p.image || "https://placehold.co/400x250?text=BizConnect";  
   
       img.alt = p.name || "Product";  
+
+const videoContainer = document.createElement("div");
+
+if (p.videos && p.videos.length) {
+  p.videos.forEach(videoUrl => {
+    const video = document.createElement("video");
+
+    video.src = videoUrl;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+
+    video.style.width = "100%";
+    video.style.borderRadius = "10px";
+    video.style.marginTop = "10px";
+
+    videoContainer.appendChild(video);
+  });
+}
+
   
       const name = document.createElement("h3");  
       name.textContent = p.name || "Product";  
@@ -473,7 +500,7 @@ const location = document.createElement("p");
 location.className = "product-location";
 location.textContent = "Location: " + (p.location || "Uganda");
 
-card.append(img, name, price, cat, desc, business, location);
+card.append(img, videoContainer, name, price, cat, desc, business, location);
   
       if (p.phone) {  
         const contact = document.createElement("a");  
@@ -561,11 +588,53 @@ if (files.length > 5) {
   
   return imageUrls;  
 }  
+
+async function uploadProductVideos() {
+  const files = document.getElementById("productVideo").files;
+  const videoUrls = [];
+
+  if (files.length > 3) {
+    throw new Error("You can upload a maximum of 3 videos.");
+  }
+
+  for (const file of files) {
+    if (!file.type.startsWith("video/")) {
+      throw new Error("Only video files are allowed.");
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+      throw new Error("Each video must be below 50MB.");
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "bizconnect_products");
+
+    const response = await fetch(
+      "https://api.cloudinary.com/v1_1/r49reooz/video/upload",
+      {
+        method: "POST",
+        body: formData
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Video upload failed.");
+    }
+
+    const data = await response.json();
+    videoUrls.push(data.secure_url);
+  }
+
+  return videoUrls;
+}
+
   
   
   try {  
   product.images = await uploadProductImages();  
   product.image = product.images[0] || "";  
+product.videos = await uploadProductVideos();
   
   const saved = await saveProducts(product);  
   
