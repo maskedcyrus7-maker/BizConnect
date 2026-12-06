@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizConnect | Referral Network</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #172033;
+}
+header {
+  background: #102b50;
+  color: white;
+  padding: 18px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+main {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+}
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px #00000012;
+}
+h1 {
+  color: #102b50;
+}
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  border: 1px solid #ccd4df;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #087bda;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+button:disabled {
+  background: #999;
+}
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #667085;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🤝 BizConnect</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#market">Marketplace</a>
+    <a href="referrals.html">Referrals</a>
+  </nav>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>Refer. Connect. Earn.</h1>
+    <p>Connect customers with traders who have the products they need.</p>
+
+    <p id="loginStatus">Checking your account...</p>
+
+    <form id="referralForm">
+      <label>Customer name</label>
+      <input id="referralCustomer" required>
+
+      <label>Customer phone number</label>
+      <input id="referralPhone" type="tel" required>
+
+      <label>Product needed</label>
+      <input id="referralProduct" required>
+
+      <label>Recommended trader or business</label>
+      <input id="referralTrader" required>
+
+      <button id="submitButton" type="submit" disabled>
+        Submit Referral
+      </button>
+    </form>
+
+    <p id="message"></p>
+    <p>Commission: 5% after a successful sale is verified.</p>
+  </section>
+</main>
+
+<footer>
+  © BizConnect — Connect. Trade. Grow.
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCQK1jBQB-bfxHUzFEiJaoDfmP2JTx_i5s",
+  authDomain: "bizconnect-f3a5a.firebaseapp.com",
+  projectId: "bizconnect-f3a5a",
+  storageBucket: "bizconnect-f3a5a.firebasestorage.app",
+  messagingSenderId: "86134037822",
+  appId: "1:86134037822:web:015a74808ffcad7830e06f"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const form = document.getElementById("referralForm");
+const button = document.getElementById("submitButton");
+const loginStatus = document.getElementById("loginStatus");
+const message = document.getElementById("message");
+
+auth.onAuthStateChanged(function(user) {
+  if (user) {
+    loginStatus.textContent = "You are signed in. You can submit a referral.";
+    button.disabled = false;
+  } else {
+    loginStatus.innerHTML =
+      'Please <a href="index.html">sign in on BizConnect</a> before submitting a referral.';
+    button.disabled = true;
+  }
+});
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    message.textContent = "Please sign in first.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Submitting referral...";
+
+  const referral = {
+    customerName: document.getElementById("referralCustomer").value.trim(),
+    customerPhone: document.getElementById("referralPhone").value.trim(),
+    productNeeded: document.getElementById("referralProduct").value.trim(),
+    recommendedTrader: document.getElementById("referralTrader").value.trim(),
+    referringTraderId: user.uid,
+    status: "pending",
+    commissionRate: 0.05,
+    commissionStatus: "not_earned",
+    saleVerified: false,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try {
+    await db.collection("referrals").add(referral);
+    message.textContent = "Referral successfully submitted to BizConnect!";
+    form.reset();
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Submission failed: " + error.message;
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html>
