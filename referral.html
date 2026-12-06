@@ -167,10 +167,22 @@ auth.onAuthStateChanged(function(user) {
   if (user) {
     loginStatus.textContent = "You are signed in. You can submit a referral.";
     button.disabled = false;
+
+    const link =
+      window.location.origin +
+      window.location.pathname.replace("referral.html", "index.html") +
+      "?ref=" + user.uid;
+
+    document.getElementById("referralLink").value = link;
+
   } else {
     loginStatus.innerHTML =
       'Please <a href="index.html">sign in on BizConnect</a> before submitting a referral.';
+
     button.disabled = true;
+
+    document.getElementById("referralLink").value =
+      "Please sign in first";
   }
 });
 
