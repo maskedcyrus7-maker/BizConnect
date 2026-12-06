@@ -224,35 +224,5 @@ form.addEventListener("submit", async function(e) {
   button.disabled = false;
 });
 </script>
-<script>
-function generateReferralLink() {
-  const user = firebase.auth().currentUser;
-
-  if (!user) {
-    document.getElementById("referralLink").value =
-      "Please sign in first";
-    return;
-  }
-
-  const link =
-    window.location.origin +
-    window.location.pathname.replace("referral.html", "index.html") +
-    "?ref=" + user.uid;
-
-  document.getElementById("referralLink").value = link;
-}
-
-function copyReferralLink() {
-  const link = document.getElementById("referralLink");
-
-  if (link.value && link.value.startsWith("http")) {
-    navigator.clipboard.writeText(link.value)
-      .then(() => alert("Referral link copied!"))
-      .catch(() => alert("Unable to copy link."));
-  }
-}
-
-window.addEventListener("load", generateReferralLink);
-</script>
 </body>
 </html>
