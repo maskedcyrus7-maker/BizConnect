@@ -922,5 +922,16 @@ document.getElementById("referralForm").addEventListener("submit", async functio
   // Referral code goes here
 </script>
 </div>
+<script>
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const referralId = params.get("ref");
+
+  if (referralId && /^[A-Za-z0-9_-]{10,128}$/.test(referralId)) {
+    localStorage.setItem("bizReferralTraderId", referralId);
+    localStorage.setItem("bizReferralDate", new Date().toISOString());
+  }
+})();
+</script>
 </body>
 </html>
