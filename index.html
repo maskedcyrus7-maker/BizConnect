@@ -730,20 +730,14 @@ document.getElementById("registerForm")
     const trialEnd = new Date(  
       trialStart.getTime() + 30 * 24 * 60 * 60 * 1000  
     );  
-  
-    const trader = {  
-      uid: user.uid,  
-      name: name,  
-      business: business,  
-      phone: phone,  
-      email: email,  
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),  
-      trialStartedAt: trialStart,  
-      trialEndsAt: trialEnd,  
-      subscriptionStatus: "trial",  
-      monthlyFee: 10000,  
-      paymentStatus: "not_paid"  
-    };  
+  const trader = {
+  uid: user.uid,
+  name: name,
+  business: business,
+  phone: phone,
+  email: email,
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+};
   
     // Save trader under their Firebase UID  
     await db.collection("traders").doc(user.uid).set(trader);  
