@@ -159,17 +159,6 @@ function loadTraderCount() {
     });
 }
 
-function loadTraderCount() {
-  db.collection("traders").get()
-    .then(function(snapshot) {
-      document.getElementById("traderCount").textContent =
-        snapshot.size;
-    })
-    .catch(function(error) {
-      console.error("Trader count error:", error);
-    });
-}
-
 </script>
 </body>
 </html>
