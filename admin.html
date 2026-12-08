@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizConnect Admin Dashboard</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  color: #222;
+}
+header {
+  background: #102b50;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+.container {
+  padding: 18px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+.card h3 {
+  font-size: 14px;
+  color: #64748b;
+}
+.card p {
+  font-size: 26px;
+  font-weight: bold;
+  color: #102b50;
+}
+.panel {
+  background: white;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 450px;
+}
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #eef3f8;
+}
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "bizconnect-f3a5a.firebaseapp.com",
+  projectId: "bizconnect-f3a5a",
+  storageBucket: "bizconnect-f3a5a.firebasestorage.app",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const ADMIN_UID = "1ZgotnDV0GOgKjpmiRXkk3qwus93";
+
+auth.onAuthStateChanged(function(user) {
+  if (!user || user.uid !== ADMIN_UID) {
+    document.body.innerHTML =
+      "<h2 style='text-align:center;margin-top:100px;'>Access denied. Admin only.</h2>";
+    return;
+  }
+
+  console.log("Administrator verified.");
+});
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>BizConnect</h1>
+<p>Administrator Dashboard</p>
+</header>
+
+<div class="container">
+
+<h2>Business Overview</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Registered Traders</h3>
+<p id="traderCount">0</p>
+</div>
+
+<div class="card">
+<h3>Total Products</h3>
+<p id="productCount">0</p>
+</div>
+
+<div class="card">
+<h3>Referrals</h3>
+<p id="referralCount">0</p>
+</div>
+
+<div class="card">
+<h3>Pending Commissions</h3>
+<p id="commissionCount">0</p>
+</div>
+
+</div>
+
+<div class="panel">
+<h2>Recent Traders</h2>
+<table>
+<thead>
+<tr>
+<th>Business</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody id="traderList">
+<tr><td colspan="2">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+</body>
+</html>
