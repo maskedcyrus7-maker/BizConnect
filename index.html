@@ -725,11 +725,7 @@ document.getElementById("registerForm")
   
     const user = userCredential.user;  
   
-    const trialStart = new Date();  
   
-    const trialEnd = new Date(  
-      trialStart.getTime() + 30 * 24 * 60 * 60 * 1000  
-    );  
   const trader = {
   uid: user.uid,
   name: name,
