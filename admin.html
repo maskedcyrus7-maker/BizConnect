@@ -90,6 +90,20 @@ placeholder="Password">
 <p>Referrals: <span id="referralCount">0</span></p>
 <p>Pending Commissions: <span id="commissionCount">0</span></p>
 </div>
+<div class="panel">
+  <h3>Traders Management</h3>
+
+  <input
+    type="text"
+    id="traderSearch"
+    placeholder="Search traders by name or business..."
+    oninput="searchTraders()"
+  >
+
+  <div id="tradersList">
+    Loading traders...
+  </div>
+</div>
 <button onclick="adminLogout()">Sign Out</button>
 </div>
 
