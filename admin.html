@@ -138,6 +138,7 @@ auth.onAuthStateChanged(function(user) {
     document.getElementById("dashboard").style.display = "block";
 loadTraderCount();
 loadProductCount();
+loadReferralCount();
   } else {
     document.getElementById("login").style.display = "block";
     document.getElementById("dashboard").style.display = "none";
@@ -169,6 +170,19 @@ function loadProductCount() {
     .catch(function(error) {
       console.error("Product count error:", error);
       document.getElementById("productCount").textContent =
+        "Error";
+    });
+}
+
+function loadReferralCount() {
+  db.collection("referrals").get()
+    .then(function(snapshot) {
+      document.getElementById("referralCount").textContent =
+        snapshot.size;
+    })
+    .catch(function(error) {
+      console.error("Referral count error:", error);
+      document.getElementById("referralCount").textContent =
         "Error";
     });
 }
