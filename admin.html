@@ -139,6 +139,7 @@ auth.onAuthStateChanged(function(user) {
 loadTraderCount();
 loadProductCount();
 loadReferralCount();
+loadPendingCommissions();
   } else {
     document.getElementById("login").style.display = "block";
     document.getElementById("dashboard").style.display = "none";
@@ -183,6 +184,21 @@ function loadReferralCount() {
     .catch(function(error) {
       console.error("Referral count error:", error);
       document.getElementById("referralCount").textContent =
+        "Error";
+    });
+}
+
+function loadPendingCommissions() {
+  db.collection("referrals")
+    .where("commissionStatus", "==", "pending")
+    .get()
+    .then(function(snapshot) {
+      document.getElementById("commissionCount").textContent =
+        snapshot.size;
+    })
+    .catch(function(error) {
+      console.error("Commission error:", error);
+      document.getElementById("commissionCount").textContent =
         "Error";
     });
 }
