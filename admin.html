@@ -154,6 +154,7 @@ loadTraderCount();
 loadProductCount();
 loadReferralCount();
 loadPendingCommissions();
+loadTraders();
   } else {
     document.getElementById("login").style.display = "block";
     document.getElementById("dashboard").style.display = "none";
@@ -215,6 +216,73 @@ function loadPendingCommissions() {
       document.getElementById("commissionCount").textContent =
         "Error";
     });
+}
+let allTraders = [];
+
+async function loadTraders() {
+  const list = document.getElementById("tradersList");
+
+  list.textContent = "Loading traders...";
+
+  try {
+    const snapshot = await db.collection("traders").get();
+
+    allTraders = snapshot.docs.map(doc => doc.data());
+
+    displayTraders(allTraders);
+
+  } catch (error) {
+    console.error("Loading traders failed:", error);
+    list.textContent = "Unable to load traders.";
+  }
+}
+
+function displayTraders(traders) {
+  const list = document.getElementById("tradersList");
+
+  list.innerHTML = "";
+
+  if (traders.length === 0) {
+    list.textContent = "No traders found.";
+    return;
+  }
+
+  traders.forEach(trader => {
+    const card = document.createElement("div");
+
+    card.style.padding = "12px";
+    card.style.marginBottom = "10px";
+    card.style.border = "1px solid #ddd";
+    card.style.borderRadius = "8px";
+
+    const name = document.createElement("h4");
+    name.textContent = trader.name || "No name";
+
+    const business = document.createElement("p");
+    business.textContent = "Business: " + (trader.business || "Not provided");
+
+    const phone = document.createElement("p");
+    phone.textContent = "Phone: " + (trader.phone || "Not provided");
+
+    const email = document.createElement("p");
+    email.textContent = "Email: " + (trader.email || "Not provided");
+
+    card.append(name, business, phone, email);
+    list.appendChild(card);
+  });
+}
+
+function searchTraders() {
+  const search = document
+    .getElementById("traderSearch")
+    .value.toLowerCase();
+
+  const filtered = allTraders.filter(trader =>
+    (trader.name || "").toLowerCase().includes(search) ||
+    (trader.business || "").toLowerCase().includes(search)
+  );
+
+  displayTraders(filtered);
 }
 
 </script>
