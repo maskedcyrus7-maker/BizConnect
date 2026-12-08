@@ -741,17 +741,8 @@ document.getElementById("registerForm")
     localStorage.setItem("bizTraderId", user.uid);  
     localStorage.setItem("bizTraderEmail", email);  
   
-    document.getElementById("trialStatus").textContent =  
-      "BizConnect Trader - Free Trial Active";  
   
-    document.getElementById("trialDays").textContent =  
-      "30 days remaining. Expires: " +  
-      trialEnd.toLocaleDateString();  
-  
-    document.getElementById("paymentStatus").textContent =  
-      "Payment status: Not paid";  
-  
-    alert("Welcome to BizConnect! Your account is ready. Your 30-day free trial has started.");
+    alert("Welcome to BizConnect! Your trader account is ready. You can now use BizConnect for free.");
 window.location.href = "index.html";
   
     this.reset();  
