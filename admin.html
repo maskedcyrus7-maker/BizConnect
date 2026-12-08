@@ -137,6 +137,7 @@ auth.onAuthStateChanged(function(user) {
     document.getElementById("login").style.display = "none";
     document.getElementById("dashboard").style.display = "block";
 loadTraderCount();
+loadProductCount();
   } else {
     document.getElementById("login").style.display = "block";
     document.getElementById("dashboard").style.display = "none";
@@ -155,6 +156,19 @@ function loadTraderCount() {
     .catch(function(error) {
       console.error("Trader count error:", error);
       document.getElementById("traderCount").textContent =
+        "Error";
+    });
+}
+
+function loadProductCount() {
+  db.collection("products").get()
+    .then(function(snapshot) {
+      document.getElementById("productCount").textContent =
+        snapshot.size;
+    })
+    .catch(function(error) {
+      console.error("Product count error:", error);
+      document.getElementById("productCount").textContent =
         "Error";
     });
 }
