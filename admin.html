@@ -4,7 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BizConnect Admin Dashboard</title>
+<title>BizConnect Admin</title>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <style>
 body {
@@ -16,57 +20,78 @@ body {
 header {
   background: #102b50;
   color: white;
-  padding: 22px;
+  padding: 20px;
   text-align: center;
 }
 .container {
-  padding: 18px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-.card {
-  background: white;
+  max-width: 500px;
+  margin: 35px auto;
   padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #0001;
-}
-.card h3 {
-  font-size: 14px;
-  color: #64748b;
-}
-.card p {
-  font-size: 26px;
-  font-weight: bold;
-  color: #102b50;
 }
 .panel {
   background: white;
-  margin-top: 20px;
-  padding: 18px;
+  padding: 25px;
   border-radius: 12px;
-  overflow-x: auto;
+  box-shadow: 0 2px 10px #0002;
 }
-table {
+input {
   width: 100%;
-  border-collapse: collapse;
-  min-width: 450px;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
 }
-th, td {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
+button {
+  width: 100%;
+  padding: 14px;
+  background: #102b50;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
 }
-th {
-  background: #eef3f8;
+#dashboard {
+  display: none;
 }
 </style>
+</head>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<body>
+
+<header>
+<h1>BizConnect</h1>
+<p>Administrator Portal</p>
+</header>
+
+<div class="container" id="login">
+<div class="panel">
+<h2>Admin Sign In</h2>
+<p>Authorized administrator access only.</p>
+
+<input type="email" id="email"
+placeholder="Administrator email">
+
+<input type="password" id="password"
+placeholder="Password">
+
+<button onclick="adminLogin()">Sign In</button>
+
+<p id="message"></p>
+</div>
+</div>
+
+<div class="container" id="dashboard">
+<h2>Welcome, Administrator!</h2>
+<div class="panel">
+<h3>Business Overview</h3>
+<p>Registered Traders: <span id="traderCount">0</span></p>
+<p>Total Products: <span id="productCount">0</span></p>
+<p>Referrals: <span id="referralCount">0</span></p>
+<p>Pending Commissions: <span id="commissionCount">0</span></p>
+</div>
+<button onclick="adminLogout()">Sign Out</button>
+</div>
 
 <script>
 const firebaseConfig = {
@@ -85,70 +110,40 @@ const db = firebase.firestore();
 
 const ADMIN_UID = "1ZgotnDV0GOgKjpmiRXkk3qwus93";
 
+function adminLogin() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  document.getElementById("message").textContent = "Signing in...";
+
+  auth.signInWithEmailAndPassword(email, password)
+  .then(function(result) {
+    if (result.user.uid !== ADMIN_UID) {
+      return auth.signOut().then(function() {
+        throw new Error("Access denied. Admin only.");
+      });
+    }
+  })
+  .catch(function(error) {
+    document.getElementById("message").textContent =
+      error.message;
+  });
+}
+
 auth.onAuthStateChanged(function(user) {
-  if (!user || user.uid !== ADMIN_UID) {
-    document.body.innerHTML =
-      "<h2 style='text-align:center;margin-top:100px;'>Access denied. Admin only.</h2>";
-    return;
+  if (user && user.uid === ADMIN_UID) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+  } else {
+    document.getElementById("login").style.display = "block";
+    document.getElementById("dashboard").style.display = "none";
   }
-
-  console.log("Administrator verified.");
 });
+
+function adminLogout() {
+  auth.signOut();
+}
 </script>
-
-</head>
-
-<body>
-
-<header>
-<h1>BizConnect</h1>
-<p>Administrator Dashboard</p>
-</header>
-
-<div class="container">
-
-<h2>Business Overview</h2>
-
-<div class="cards">
-
-<div class="card">
-<h3>Registered Traders</h3>
-<p id="traderCount">0</p>
-</div>
-
-<div class="card">
-<h3>Total Products</h3>
-<p id="productCount">0</p>
-</div>
-
-<div class="card">
-<h3>Referrals</h3>
-<p id="referralCount">0</p>
-</div>
-
-<div class="card">
-<h3>Pending Commissions</h3>
-<p id="commissionCount">0</p>
-</div>
-
-</div>
-
-<div class="panel">
-<h2>Recent Traders</h2>
-<table>
-<thead>
-<tr>
-<th>Business</th>
-<th>Email</th>
-</tr>
-</thead>
-<tbody id="traderList">
-<tr><td colspan="2">Loading...</td></tr>
-</tbody>
-</table>
-</div>
-
-</div>
 
 </body>
 </html>
