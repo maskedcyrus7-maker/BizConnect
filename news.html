@@ -414,9 +414,8 @@ async function loadNews(section) {
   } catch (error) {
     console.error("Biz News error:", section.id, error);
 
-    container.textContent = error.name === "AbortError"
-      ? "News request timed out. Please try again."
-      : "Unable to load news. Please refresh the page.";
+    container.textContent =
+  "News error: " + error.name + " - " + error.message;
 
   } finally {
     clearTimeout(timeout);
