@@ -268,48 +268,51 @@ function displayNews(containerId, articles) {
   }).join("");
 }
 
+
 async function loadNews(section) {
   const container = document.getElementById(section.id);
 
   try {
+    container.textContent = "Loading latest news...";
+
+    const params = new URLSearchParams({
+      query: section.query,
+      mode: "ArtList",
+      format: "json",
+      maxrecords: "8",
+      sort: "DateDesc"
+    });
+
     const url =
-      "https://api.gdeltproject.org/api/v2/doc/doc?query=" +
-      encodeURIComponent(section.query) +
-      "&mode=ArtList&format=json&maxrecords=8&sort=DateDesc";
+      "https://api.gdeltproject.org/api/v2/doc/doc?" +
+      params.toString();
 
     const response = await fetch(url);
 
+    const result = await response.text();
+
     if (!response.ok) {
-      throw new Error("News service unavailable");
+      throw new Error("HTTP error: " + response.status);
     }
 
-    const data = await response.json();
+    let data;
+
+    try {
+      data = JSON.parse(result);
+    } catch (e) {
+      throw new Error("Invalid news response: " + result.slice(0, 100));
+    }
 
     displayNews(section.id, data.articles || []);
 
   } catch (error) {
+    console.error("Biz News error:", error);
+
     container.textContent =
-      "News could not load right now. Please try again later.";
-    console.error(error);
+      "News loading failed: " + error.message;
   }
 }
 
-function refreshNews() {
-  newsSections.forEach(function(section) {
-    loadNews(section);
-  });
-}
-
-document.getElementById("searchNews")
-.addEventListener("input", function() {
-  const search = this.value.toLowerCase();
-
-  document.querySelectorAll(".news-card").forEach(function(card) {
-    card.style.display =
-      card.textContent.toLowerCase().includes(search)
-      ? "block" : "none";
-  });
-});
 
 refreshNews();
 </script>
