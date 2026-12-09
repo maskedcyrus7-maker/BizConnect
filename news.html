@@ -273,12 +273,21 @@ function refreshNews() {
   });
 }
 
+
 async function loadNews(section) {
   const container = document.getElementById(section.id);
 
-  try {
-    container.textContent = "Loading latest news...";
+  if (!container) {
+    console.error("News container not found:", section.id);
+    return;
+  }
 
+  container.textContent = "Loading latest news...";
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
     const params = new URLSearchParams({
       query: section.query,
       mode: "ArtList",
@@ -292,32 +301,33 @@ async function loadNews(section) {
       params.toString();
 
     const response = await fetch(url, {
-  method: "GET",
-  mode: "cors",
-  cache: "no-store"
-});
-
-    const result = await response.text();
+      method: "GET",
+      mode: "cors",
+      cache: "no-store",
+      signal: controller.signal
+    });
 
     if (!response.ok) {
       throw new Error("HTTP error: " + response.status);
     }
 
-    let data;
+    const data = await response.json();
 
-    try {
-      data = JSON.parse(result);
-    } catch (e) {
-      throw new Error("Invalid news response: " + result.slice(0, 100));
+    if (!data || !Array.isArray(data.articles)) {
+      throw new Error("News data is missing or invalid.");
     }
 
-    displayNews(section.id, data.articles || []);
+    displayNews(section.id, data.articles);
 
   } catch (error) {
-    console.error("Biz News error:", error);
+    console.error("Biz News error:", section.id, error);
 
-    container.textContent =
-      "News loading failed: " + error.message;
+    container.textContent = error.name === "AbortError"
+      ? "News request timed out. Please try again."
+      : "Unable to load news. Please refresh the page.";
+
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
