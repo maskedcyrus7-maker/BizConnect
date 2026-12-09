@@ -267,7 +267,11 @@ function displayNews(containerId, articles) {
     `;
   }).join("");
 }
-
+function refreshNews() {
+  newsSections.forEach(section => {
+    loadNews(section);
+  });
+}
 
 async function loadNews(section) {
   const container = document.getElementById(section.id);
