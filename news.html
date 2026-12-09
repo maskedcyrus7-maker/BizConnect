@@ -291,7 +291,11 @@ async function loadNews(section) {
       "https://api.gdeltproject.org/api/v2/doc/doc?" +
       params.toString();
 
-    const response = await fetch(url);
+    const response = await fetch(url, {
+  method: "GET",
+  mode: "cors",
+  cache: "no-store"
+});
 
     const result = await response.text();
 
