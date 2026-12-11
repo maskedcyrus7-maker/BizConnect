@@ -153,6 +153,66 @@ placeholder="Enter your password" required>
 
 </div>  
 <script>  
+
+let comparedProducts = [];
+
+function addToCompare(product) {
+  const exists = comparedProducts.some(p => p.id === product.id);
+
+  if (exists) {
+    alert("This product is already in your comparison list.");
+    return;
+  }
+
+  if (comparedProducts.length >= 3) {
+    alert("You can compare a maximum of 3 products.");
+    return;
+  }
+
+  comparedProducts.push(product);
+  updateCompareSection();
+}
+
+function updateCompareSection() {
+  let section = document.getElementById("compareSection");
+
+  if (!section) {
+    section = document.createElement("div");
+    section.id = "compareSection";
+    document.getElementById("productList").before(section);
+  }
+
+  section.innerHTML = `
+    <h2>Compare Products (${comparedProducts.length}/3)</h2>
+    <button onclick="showProductComparison()">
+      View Comparison
+    </button>
+    <button onclick="clearComparison()">
+      Clear Comparison
+    </button>
+  `;
+}
+
+function showProductComparison() {
+  if (comparedProducts.length < 2) {
+    alert("Select at least 2 products to compare.");
+    return;
+  }
+
+  const details = comparedProducts.map(p =>
+    "Product: " + (p.name || "Product") +
+    "\nPrice: " + (p.price || "Contact seller") +
+    "\nDescription: " + (p.description || "Not provided")
+  );
+
+  alert(details.join("\n\n----------------\n\n"));
+}
+
+function clearComparison() {
+  comparedProducts = [];
+  updateCompareSection();
+}
+
 async function displayProducts() {  
   const productList = document.getElementById("productList");  try {
 productList.innerHTML = "<p>Loading products...</p>";
@@ -182,6 +242,15 @@ price.textContent = "Price: " + (product.price || "Contact seller");
 item.appendChild(name);
 item.appendChild(description);
 item.appendChild(price);
+const compareBtn = document.createElement("button");
+
+compareBtn.textContent = "Compare";
+
+compareBtn.onclick = function() {
+  addToCompare(product);
+};
+
+item.appendChild(compareBtn);
 
 productList.appendChild(item);  
 });
