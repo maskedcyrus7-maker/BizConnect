@@ -109,18 +109,7 @@ color:white;
 text-align:center;  
 padding:30px 15px;  
 min-height:85vh;  
-">  <h1 style="color:#ff7900;">BizConnect</h1>  <h2>Welcome to BizConnect</h2>  <p>BUY • SELL • GROW TOGETHER</p>  <button onclick="showSignIn()" style="  
-background:#ff7900;  
-color:white;  
-padding:15px 40px;  
-border:none;  
-border-radius:10px;  
-font-size:18px;  
-">
-SIGN IN
-</button>
-
-<br><br>
+">  <h1 style="color:#ff7900;">BizConnect</h1>  <h2>Welcome to BizConnect</h2>  <p>BUY • SELL • GROW TOGETHER</p>  
 
 <button onclick="showRegister()" style="  
 background:white;  
@@ -133,25 +122,6 @@ font-size:18px;
 CREATE ACCOUNT
 </button>
 
-</div>  
-<div id="loginPage" style="display:none; padding:25px; text-align:center;">  <h2>Welcome Back</h2>  
-<h3>Sign in to BizConnect</h3>  <input type="email" id="loginEmail"  
-placeholder="Enter your email" required>
-
-<br><br>
-
-<input type="password" id="loginPassword"  
-placeholder="Enter your password" required>
-
-<br><br>
-
-<button onclick="loginTrader()">SIGN IN</button>
-
-<br><br>
-
-<button onclick="showHome()">BACK</button>
-
-</div>  
 <script>  
 
 let comparedProducts = [];
@@ -838,46 +808,6 @@ function browseMarketplace() {
   document.getElementById("marketplacePage").style.display = "block";
 }
   
-async function loginTrader() {  
-alert("Sign in button is working!");
-  const email = document.getElementById("loginEmail").value.trim();  
-  const password = document.getElementById("loginPassword").value;  
-  
-  try {  
-    const userCredential =  
-      await auth.signInWithEmailAndPassword(email, password);  
-  
-    const user = userCredential.user;  
-  
-    // Retrieve trader information from Firestore  
-    const traderDoc = await db.collection("traders")  
-      .doc(user.uid)  
-      .get();  
-  
-    if (!traderDoc.exists) {  
-      alert("Trader account not found. Please contact support.");  
-      return;  
-    }  
-  
-    const trader = traderDoc.data();  
-  
-    alert("Welcome back to BizConnect! You can now use all trader features for free.");
-
-alert("Welcome back to BizConnect!");
-  
-    alert("Welcome back to BizConnect!");  
-  
-    document.getElementById("loginPage").style.display = "none";
-document.getElementById("welcomePage").style.display = "none";
-document.getElementById("appPage").style.display = "block";
-document.getElementById("marketplacePage").style.display = "block";
-
-displayProducts();
-  
-  } catch (error) {  
-    alert("Sign in failed: " + error.message);  
-  }  
-}  
   
   
 function showHome() {  
