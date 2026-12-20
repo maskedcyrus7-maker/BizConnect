@@ -766,18 +766,28 @@ window.location.href = "index.html";
 
 function showRegister() {
   const welcome = document.getElementById("welcomePage");
+  const app = document.getElementById("appPage");
+  const register = document.getElementById("registerPage");
 
   if (welcome) {
     welcome.style.display = "none";
   }
 
-  document.getElementById("appPage").style.display = "none";
+  if (app.contains(register)) {
+    app.style.display = "block";
 
-  document.getElementById("registerPage").style.display = "block";
+    Array.from(app.children).forEach(function(element) {
+      if (element !== register) {
+        element.style.display = "none";
+      }
+    });
+  } else {
+    app.style.display = "none";
+  }
 
+  register.style.display = "block";
   window.scrollTo(0, 0);
 }
-
 
 
  
