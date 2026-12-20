@@ -81,6 +81,7 @@ style="width:100%;padding:10px;box-sizing:border-box;">
 Loading business posts...
 </div>
 </div>
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyCQK1jBQB-bfxHUzFEiJaoDfmP2JTx_i5s",
   authDomain: "bizconnect-f3a5a.firebaseapp.com",
@@ -97,6 +98,7 @@ const db = firebase.firestore();
 const storage = firebase.storage();
 
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+</script>
 
 <script>
 async function publishPost() {
