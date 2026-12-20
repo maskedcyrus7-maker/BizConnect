@@ -765,11 +765,17 @@ window.location.href = "index.html";
 
 
 function showRegister() {
-  document.getElementById("welcomePage").style.display = "none";
+  const welcome = document.getElementById("welcomePage");
+
+  if (welcome) {
+    welcome.style.display = "none";
+  }
 
   document.getElementById("appPage").style.display = "none";
 
   document.getElementById("registerPage").style.display = "block";
+
+  window.scrollTo(0, 0);
 }
 
 
