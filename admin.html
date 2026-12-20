@@ -284,7 +284,127 @@ function searchTraders() {
 
   displayTraders(filtered);
 }
+async function loadBizFeedPayments() {
+  const list = document.getElementById("bizFeedPayments");
+
+  list.textContent = "Loading Biz Feed payments...";
+
+  try {
+    const snapshot = await db.collection("bizFeed")
+      .where("paymentStatus", "==", "pending")
+      .get();
+
+    list.innerHTML = "";
+
+    if (snapshot.empty) {
+      list.textContent = "No pending Biz Feed payments.";
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const post = doc.data();
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:white;padding:15px;margin:12px 0;border:1px solid #ddd;border-radius:10px;";
+
+      const business = document.createElement("h3");
+      business.textContent = post.businessName || "Unknown business";
+
+      const product = document.createElement("p");
+      product.textContent = "Product: " + (post.productName || "Not provided");
+
+      const reference = document.createElement("p");
+      reference.textContent = "Airtel Transaction ID: " + (post.paymentReference || "Missing");
+
+      const price = document.createElement("p");
+      price.textContent = "Amount expected: UGX 1,000";
+
+      const approve = document.createElement("button");
+      approve.textContent = "Approve Payment";
+      approve.onclick = () => approveBizFeedPayment(doc.id);
+
+      const reject = document.createElement("button");
+      reject.textContent = "Reject Payment";
+      reject.style.marginLeft = "10px";
+      reject.onclick = () => rejectBizFeedPayment(doc.id);
+
+      card.append(business, product, reference, price, approve, reject);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = "Unable to load payments: " + error.message;
+  }
+}
+
+async function approveBizFeedPayment(postId) {
+  if (!confirm("Have you verified this Airtel Money payment of UGX 1,000?")) return;
+
+  try {
+    const postRef = db.collection("bizFeed").doc(postId);
+
+    await db.runTransaction(async transaction => {
+      const postDoc = await transaction.get(postRef);
+
+      if (!postDoc.exists || postDoc.data().paymentStatus !== "pending") {
+        throw new Error("Payment is no longer pending.");
+      }
+
+      const post = postDoc.data();
+
+      transaction.update(postRef, {
+        paymentStatus: "approved",
+        featured: true,
+        expiresAt: firebase.firestore.Timestamp.fromDate(
+          new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+        )
+      });
+    });
+
+    alert("Payment approved. Post is now featured for 7 days.");
+    loadBizFeedPayments();
+
+  } catch (error) {
+    alert("Approval failed: " + error.message);
+  }
+}
+
+async function rejectBizFeedPayment(postId) {
+  if (!confirm("Reject this payment submission?")) return;
+
+  try {
+    await db.collection("bizFeed").doc(postId).update({
+      paymentStatus: "rejected",
+      featured: false,
+      postPlan: "free",
+      durationDays: 2,
+      expiresAt: firebase.firestore.Timestamp.fromDate(
+        new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
+      )
+    });
+
+    alert("Payment rejected. Post has been changed to the free 2-day plan.");
+    loadBizFeedPayments();
+
+  } catch (error) {
+    alert("Rejection failed: " + error.message);
+  }
+}
 
 </script>
+<section style="padding:20px;margin:20px;background:white;border-radius:12px;">
+  <h2>Biz Feed Payments</h2>
+  <p>Review Airtel Money payments for featured business posts.</p>
+
+  <button onclick="loadBizFeedPayments()">
+    Load Pending Payments
+  </button>
+
+  <div id="bizFeedPayments" style="margin-top:15px;">
+    No payments loaded yet.
+  </div>
+</section>
 </body>
 </html>
