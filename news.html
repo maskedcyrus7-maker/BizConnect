@@ -70,6 +70,36 @@ style="width:100%;padding:10px;box-sizing:border-box;">
 <br><br>
 
 <input id="postImage" type="file" accept="image/*">
+<br><br>
+
+<h3>Choose Post Duration</h3>
+
+<label>
+  <input type="radio" name="postPlan" value="free" checked>
+  Free Post – 2 days (UGX 0)
+</label>
+
+<br><br>
+
+<label>
+  <input type="radio" name="postPlan" value="featured">
+  Featured Post – 7 days (UGX 1,000)
+</label>
+
+<div style="background:#fff3cd;padding:12px;border-radius:8px;margin-top:12px;">
+  <strong>Featured Post Payment</strong>
+  <p>Send UGX 1,000 using Airtel Money to:</p>
+  <h3>073 286 4904</h3>
+  <p>Payment must be verified before your post is featured.</p>
+<label for="paymentReference">Airtel Money Transaction ID</label>
+
+<input
+  id="paymentReference"
+  type="text"
+  placeholder="Enter your Airtel transaction ID"
+  style="width:100%;padding:12px;box-sizing:border-box;margin-top:8px;"
+>
+</div>
 
 <br><br>
 
@@ -113,6 +143,19 @@ async function publishPost() {
   const productName = document.getElementById("productName").value.trim();
   const productPrice = document.getElementById("productPrice").value;
   const imageFile = document.getElementById("postImage").files[0];
+const postPlan = document.querySelector('input[name="postPlan"]:checked').value;
+const paymentReference = document.getElementById("paymentReference").value.trim();
+
+if (postPlan === "featured" && !paymentReference) {
+  alert("Please enter your Airtel Money transaction ID.");
+  return;
+}
+
+const durationDays = postPlan === "featured" ? 7 : 2;
+
+const expiresAt = new Date(
+  Date.now() + durationDays * 24 * 60 * 60 * 1000
+);
 
   if (!postText) {
     alert("Please write something about your business.");
@@ -160,6 +203,11 @@ if (imageFile) {
 }
 
     await db.collection("bizFeed").add({
+postPlan: postPlan,
+paymentReference: paymentReference,
+paymentStatus: postPlan === "featured" ? "pending" : "not_required",
+durationDays: durationDays,
+expiresAt: firebase.firestore.Timestamp.fromDate(expiresAt),
       traderId: user.uid,
       businessName: trader.businessName || trader.traderName || "BizConnect Trader",
       traderName: trader.traderName || "",
