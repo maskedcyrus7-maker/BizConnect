@@ -236,7 +236,10 @@ throw error;
 <a href="#home">Home</a>  
 <a href="#market">Marketplace</a>  
 <a href="#" onclick="showRegister(); return false;">Sign Up</a>
-<a href="#post">Sell</a>  
+<a href="#" onclick="showLogin(); return false;">Trader Sign In</a>
+<a href="#post" onclick="browseMarketplace();">
+  Sell
+</a>
 <a href="news.html">Biz News</a>
 <a href="referral.html">🤝 Referrals</a>
 </nav>  
@@ -297,6 +300,36 @@ throw error;
 <p id="empty" class="small"></p>  
 </section> 
 <div id="registerPage" style="display:none;">  
+
+<div id="loginPage" style="display:none;">
+  <section class="panel">
+    <h2>Trader Sign In</h2>
+    <p>Sign in to your BizConnect trader account.</p>
+
+    <form id="loginForm">
+      <label>Email address</label>
+      <input
+        id="loginEmail"
+        type="email"
+        required
+        placeholder="Enter your email"
+      >
+
+      <label>Password</label>
+      <input
+        id="loginPassword"
+        type="password"
+        required
+        placeholder="Enter your password"
+      >
+
+      <button class="btn" type="submit">
+        Sign In
+      </button>
+    </form>
+  </section>
+</div>
+
 <section class="panel" id="register">  
 <h2>Become a BizConnect Trader</h2>  
 <p>Register your business and connect with potential customers.</p>  
@@ -337,7 +370,7 @@ throw error;
 <option>Agriculture</option>  
 <option>Vehicles</option>  
 <option>Furniture</option>  
-<option>Other</option>  <label>Product Images</label>
+<option>Other</option>  </select> <label>Product Images</label>
 <input
 type="file"
 id="productImage"
@@ -413,14 +446,6 @@ async function saveProducts(product) {
 
     if (!traderDoc.exists) {
       alert("Trader account not found. Please register again.");
-      return false;
-    }
-
-    const trader = traderDoc.data();
-    const trialEndValue = trader.trialEndsAt;
-
-    if (!trialEndValue) {
-      alert("Subscription information is unavailable.");
       return false;
     }
 
@@ -789,16 +814,66 @@ function showRegister() {
   window.scrollTo(0, 0);
 }
 
+function showLogin() {
 
- 
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-function browseMarketplace() {
-  document.getElementById("welcomePage").style.display = "none";
- 
-  document.getElementById("registerPage").style.display = "none";
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-  document.getElementById("marketplacePage").style.display = "block";
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    const traderDoc = await db.collection("traders")
+      .doc(result.user.uid).get();
+
+    if (!traderDoc.exists) {
+      await auth.signOut();
+      alert("Trader account not found.");
+      return;
+    }
+
+    alert("Welcome back to BizConnect!");
+    window.location.href = "index.html";
+
+  } catch (error) {
+    alert("Sign in failed: " + error.message);
+  }
+});
+
+  const login = document.getElementById("loginPage");
+  const register = document.getElementById("registerPage");
+  const app = document.getElementById("appPage");
+
+  document.body.appendChild(login);
+
+  if (app) app.style.display = "none";
+  if (register) register.style.display = "none";
+
+  login.style.display = "block";
+  window.scrollTo(0, 0);
 }
+
+
+
+ 
+function browseMarketplace() {
+  const welcome = document.getElementById("welcomePage");
+  const register = document.getElementById("registerPage");
+  const login = document.getElementById("loginPage");
+  const marketplace = document.getElementById("marketplacePage");
+
+  if (welcome) welcome.style.display = "none";
+  if (register) register.style.display = "none";
+  if (login) login.style.display = "none";
+
+  marketplace.style.display = "block";
+
+  window.scrollTo(0, 0);
+}
+
   
   
   
