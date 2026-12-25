@@ -99,6 +99,52 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
   font-size: 13px;
   margin: 4px 0 10px;
 }
+/* BIZCONNECT MODERN SEARCH */
+
+.biz-search-container {
+  position: relative;
+  background: linear-gradient(135deg, rgb(179, 208, 253), rgb(164, 202, 248));
+  border-radius: 1000px;
+  padding: 8px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.biz-search-box {
+  position: relative;
+  width: 100%;
+  border-radius: 50px;
+  background: linear-gradient(135deg, rgb(218, 232, 247), rgb(214, 229, 247));
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.biz-search-input {
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: #17324d;
+  font-size: 16px;
+  border-radius: 50px;
+}
+
+.biz-search-input:focus {
+  outline: none;
+  background: rgba(255,255,255,0.4);
+}
+
+.biz-search-icon {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  border-left: 2px solid white;
+  padding-left: 10px;
+  margin-right: 8px;
+  fill: white;
+}
 </style>
 
 </head>  
@@ -309,12 +355,21 @@ throw error;
 <div class="panel">  
 <div class="search-box">
   <span>🔍</span>
-  <input
-    id="search"
-    type="search"
-    placeholder="Search products, businesses or traders..."
-    oninput="renderProducts()"
-  >
+<div class="biz-search-container">
+  <div class="biz-search-box">
+    <input
+      id="search"
+      class="biz-search-input"
+      type="search"
+      placeholder="Search products, businesses or traders..."
+      oninput="renderProducts()"
+    >
+
+    <svg viewBox="0 0 24 24" class="biz-search-icon">
+      <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"/>
+    </svg>
+  </div>
+</div>
 </div>
 <select id="filter" onchange="renderProducts()">
 <option value="">All categories</option>
