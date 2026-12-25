@@ -882,7 +882,6 @@ function showLogin() {
   window.scrollTo(0, 0);
 }
 
-function showLogin() {
 
 document.getElementById("loginForm")
 .addEventListener("submit", async function(event) {
@@ -911,18 +910,7 @@ document.getElementById("loginForm")
   }
 });
 
-  const login = document.getElementById("loginPage");
-  const register = document.getElementById("registerPage");
-  const app = document.getElementById("appPage");
-
-  document.body.appendChild(login);
-
-  if (app) app.style.display = "none";
-  if (register) register.style.display = "none";
-
-  login.style.display = "block";
-  window.scrollTo(0, 0);
-}
+  
 
 
  
