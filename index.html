@@ -348,8 +348,7 @@ throw error;
 <div class="products" id="products"></div>  
 <p id="empty" class="small"></p>  
 </section> 
-<div id="registerPage" style="display:none;">  
-
+<!-- TRADER SIGN IN PAGE -->
 <div id="loginPage" style="display:none;">
   <section class="panel">
     <h2>Trader Sign In</h2>
@@ -357,20 +356,12 @@ throw error;
 
     <form id="loginForm">
       <label>Email address</label>
-      <input
-        id="loginEmail"
-        type="email"
-        required
-        placeholder="Enter your email"
-      >
+      <input id="loginEmail" type="email"
+        required placeholder="Enter your email">
 
       <label>Password</label>
-      <input
-        id="loginPassword"
-        type="password"
-        required
-        placeholder="Enter your password"
-      >
+      <input id="loginPassword" type="password"
+        required placeholder="Enter your password">
 
       <button class="btn" type="submit">
         Sign In
@@ -379,31 +370,40 @@ throw error;
   </section>
 </div>
 
-<section class="panel" id="register">  
-<h2>Become a BizConnect Trader</h2>  
-<p>Register your business and connect with potential customers.</p>  
-<form id="registerForm">  
-<label>Full name</label>  
-<input id="traderName" required placeholder="Your full name">  
-<label>Business name</label>  
-<input id="businessName" required placeholder="Your business name">  
-<label>Phone / WhatsApp number</label>  
-<input id="traderPhone" required placeholder="2567XXXXXXXX">  
-<label>Email address</label>  
-<input id="traderEmail" type="email" required placeholder="Your email">  
-<label>Password</label>  
-<input  
-  id="traderPassword"  
-  type="password"  
-  required  
-  minlength="8"  
-  placeholder="Create a password (minimum 8 characters)"  
->  
-<button class="btn" type="submit">Create Trader Account</button>  
+<!-- TRADER SIGN UP PAGE -->
+<div id="registerPage" style="display:none;">
+  <section class="panel" id="register">
+    <h2>Become a BizConnect Trader</h2>
+    <p>Register your business and connect with potential customers.</p>
 
-</form>
+    <form id="registerForm">
+      <label>Full name</label>
+      <input id="traderName" required
+        placeholder="Your full name">
+
+      <label>Business name</label>
+      <input id="businessName" required
+        placeholder="Your business name">
+
+      <label>Phone / WhatsApp number</label>
+      <input id="traderPhone" required
+        placeholder="2567XXXXXXXX">
+
+      <label>Email address</label>
+      <input id="traderEmail" type="email"
+        required placeholder="Your email">
+
+      <label>Password</label>
+      <input id="traderPassword" type="password"
+        required minlength="8"
+        placeholder="Create a password (minimum 8 characters)">
+
+      <button class="btn" type="submit">
+        Create Trader Account
+      </button>
+    </form>
+  </section>
 </div>
-</section> 
  <section class="panel" id="post">  
 <h2>Post a Product</h2>  
 <form id="productForm">  
