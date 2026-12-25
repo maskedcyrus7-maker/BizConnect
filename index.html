@@ -849,27 +849,21 @@ window.location.href = "index.html";
   
  
 
-
 function showRegister() {
   const register = document.getElementById("registerPage");
+  const login = document.getElementById("loginPage");
   const app = document.getElementById("appPage");
   const welcome = document.getElementById("welcomePage");
+  const market = document.getElementById("marketplacePage");
 
-  if (!register) {
-    alert("Registration page not found.");
-    return;
-  }
+  if (!register) return;
 
-  // Move registration outside the homepage
   document.body.appendChild(register);
 
-  if (app) {
-    app.style.display = "none";
-  }
-
-  if (welcome) {
-    welcome.style.display = "none";
-  }
+  if (app) app.style.display = "none";
+  if (welcome) welcome.style.display = "none";
+  if (market) market.style.display = "none";
+  if (login) login.style.display = "none";
 
   register.style.display = "block";
   window.scrollTo(0, 0);
@@ -916,7 +910,32 @@ document.getElementById("loginForm")
   login.style.display = "block";
   window.scrollTo(0, 0);
 }
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    const traderDoc = await db.collection("traders")
+      .doc(result.user.uid).get();
+
+    if (!traderDoc.exists) {
+      await auth.signOut();
+      alert("Trader account not found.");
+      return;
+    }
+
+    alert("Welcome back to BizConnect!");
+    window.location.href = "index.html";
+
+  } catch (error) {
+    alert("Sign in failed: " + error.message);
+  }
+});
 
 
  
