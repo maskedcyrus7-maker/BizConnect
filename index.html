@@ -187,6 +187,73 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
     transform: rotate(360deg);
   }
 }
+
+/* BIZCONNECT NEON BUTTON - UIVERSE STYLE */
+
+.button {
+  position: relative;
+  z-index: 0;
+  min-width: 150px;
+  height: 44px;
+  padding: 12px 22px;
+  background-color: #000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 10px;
+  background: linear-gradient(
+    -45deg,
+    #e81cff 0%,
+    #40c9ff 100%
+  );
+  z-index: -1;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(
+    0.175, 0.885, 0.32, 1.275
+  );
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    -45deg,
+    #fc00ff 0%,
+    #00dbde 100%
+  );
+  transform: scale(0.95);
+  filter: blur(20px);
+  z-index: -2;
+}
+
+.button:hover::after {
+  filter: blur(30px);
+}
+
+.button:hover::before {
+  transform: rotate(-180deg);
+}
+
+.button:active::before {
+  transform: scale(0.7);
+}
+
 </style>
 
 </head>  
@@ -334,16 +401,18 @@ throw error;
 </header>  <section class="hero" id="home">  
 <h1>Connect. Trade. Grow.</h1>  
 <p>Your marketplace for discovering products, connecting with traders and growing businesses.</p>  
-<a class="btn" href="#" onclick="browseMarketplace(); return false;">
+<button class="button" onclick="browseMarketplace()">
   Explore Marketplace
-</a>
-<a class="btn" href="#" onclick="showRegister(); return false;">
+</button>
+<button class="button" onclick="showRegister()">
   Create Trader Account
-</a>
-<a class="btn" href="#referral">
+</button>
+
+<button class="button" onclick="document.getElementById('referral').scrollIntoView({behavior:'smooth'})">
   🤝 Refer a Trader
-</a> 
-</section>  
+</button>
+
+</section>
 <!-- BIZCONNECT MARKETPLACE PRODUCTS -->
   <a class="btn" href="#products"
    onclick="browseMarketplace();">
@@ -470,9 +539,9 @@ throw error;
       <input id="loginPassword" type="password"
         required placeholder="Enter your password">
 
-      <button class="btn" type="submit">
-        Sign In
-      </button>
+      <button class="button" type="submit">
+  Sign In
+</button>
     </form>
   </section>
 </div>
