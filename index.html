@@ -188,74 +188,18 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
   }
 }
 
-/* BIZCONNECT NEON BUTTON */
 
-.biz-neon-button {
+/* RESTORE BIZCONNECT HOMEPAGE BUTTONS */
+
+.button {
   position: relative;
-  z-index: 1;
-  min-width: 150px;
-  min-height: 44px;
-  padding: 12px 22px;
-  background: #000;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  min-width: 150px;
+  min-height: 55px;
+  padding: 15px 25px;
   border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  box-sizing: border-box;
-}
-
-.biz-neon-button::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 14px;
-  background: linear-gradient(
-    -45deg,
-    #e81cff,
-    #40c9ff
-  );
-  z-index: -1;
-  transition: 0.4s ease;
-}
-
-.biz-neon-button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  background: linear-gradient(
-    -45deg,
-    #fc00ff,
-    #00dbde
-  );
-  filter: blur(20px);
-  z-index: -2;
-}
-
-.biz-neon-button:hover::before {
-  transform: rotate(-180deg);
-}
-
-.biz-neon-button:hover::after {
-  filter: blur(30px);
-}
-
-.biz-neon-button:active {
-  transform: scale(0.97);
-}
-
-
-/* BIZCONNECT HEADER LOGO */
-
-.biz-brand {
-  display: inline-block;
-  padding: 3px;
   border-radius: 18px;
   background: linear-gradient(
     120deg,
@@ -263,29 +207,23 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
     #a52bff,
     #e000ff
   );
-  box-shadow: 0 5px 25px rgba(160, 40, 255, 0.4);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(160, 40, 255, 0.35);
+  transition: 0.3s ease;
+  box-sizing: border-box;
 }
 
-.brand-inner {
-  padding: 12px 20px;
-  border-radius: 15px;
-  background: linear-gradient(
-    120deg,
-    #35d9ff,
-    #a52bff,
-    #e000ff
-  );
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: -1px;
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(160, 40, 255, 0.5);
 }
 
-.brand-inner .biz {
-  color: #ffffff;
-}
-
-.brand-inner .connect {
-  color: #ffbd45;
+.button:active {
+  transform: scale(0.97);
 }
 
 
