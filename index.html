@@ -225,7 +225,25 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 .button:active {
   transform: scale(0.97);
 }
+/* ORIGINAL BIZCONNECT HERO BUTTON ARRANGEMENT */
 
+.hero-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.hero-buttons .button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.hero-buttons .button:nth-child(3) {
+  margin: 0 auto;
+}
 /* BIZCONNECT HEADER - MATCH HOMEPAGE BUTTONS */
 
 .biz-brand {
