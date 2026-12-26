@@ -188,80 +188,75 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
   }
 }
 
-/* BIZCONNECT NEON BUTTON - UIVERSE STYLE */
+/* BIZCONNECT NEON BUTTON */
 
-.button {
+.biz-neon-button {
   position: relative;
-  z-index: 0;
+  z-index: 1;
   min-width: 150px;
-  height: 44px;
+  min-height: 44px;
   padding: 12px 22px;
-  background-color: #000;
+  background: #000;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
   box-sizing: border-box;
 }
 
-.button::before {
-  content: '';
+.biz-neon-button::before {
+  content: "";
   position: absolute;
-  inset: -4px;
-  border-radius: 10px;
+  inset: -3px;
+  border-radius: 14px;
   background: linear-gradient(
     -45deg,
-    #e81cff 0%,
-    #40c9ff 100%
+    #e81cff,
+    #40c9ff
   );
   z-index: -1;
-  pointer-events: none;
-  transition: all 0.6s cubic-bezier(
-    0.175, 0.885, 0.32, 1.275
-  );
+  transition: 0.4s ease;
 }
 
-.button::after {
+.biz-neon-button::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: 12px;
   background: linear-gradient(
     -45deg,
-    #fc00ff 0%,
-    #00dbde 100%
+    #fc00ff,
+    #00dbde
   );
-  transform: scale(0.95);
   filter: blur(20px);
   z-index: -2;
 }
 
-.button:hover::after {
-  filter: blur(30px);
-}
-
-.button:hover::before {
+.biz-neon-button:hover::before {
   transform: rotate(-180deg);
 }
 
-.button:active::before {
-  transform: scale(0.7);
+.biz-neon-button:hover::after {
+  filter: blur(30px);
+}
+
+.biz-neon-button:active {
+  transform: scale(0.97);
 }
 
 
-.brand-connect {
-  color: #ffad25;
-}
+/* BIZCONNECT HEADER LOGO */
+
 .biz-brand {
   display: inline-block;
   padding: 3px;
-  border-radius: 20px;
+  border-radius: 18px;
   background: linear-gradient(
     120deg,
     #35d9ff,
@@ -272,25 +267,27 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 }
 
 .brand-inner {
+  padding: 12px 20px;
+  border-radius: 15px;
   background: linear-gradient(
     120deg,
     #35d9ff,
     #a52bff,
     #e000ff
   );
-  padding: 15px 22px;
-  border-radius: 18px;
   font-size: 27px;
   font-weight: 900;
+  letter-spacing: -1px;
 }
 
 .brand-inner .biz {
-  color: white;
+  color: #ffffff;
 }
 
 .brand-inner .connect {
   color: #ffbd45;
 }
+
 
 </style>
 
