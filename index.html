@@ -240,10 +240,13 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
   width: 100%;
 }
 
-.hero-buttons .button {
-  display: inline-flex;
-  width: auto;
-  flex: 0 0 auto;
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
 }
 
 .hero-buttons .button:nth-child(3) {
@@ -251,6 +254,7 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
   width: fit-content;
   margin-right: auto;
 }
+
 /* BIZCONNECT HEADER - MATCH HOMEPAGE BUTTONS */
 
 .biz-brand {
@@ -424,21 +428,32 @@ throw error;
 <a href="news.html">Biz News</a>
 <a href="referral.html">🤝 Referrals</a>
 </nav>  
-</header>  <section class="hero" id="home">  
-<h1>Connect. Trade. Grow.</h1>  
-<p>Your marketplace for discovering products, connecting with traders and growing businesses.</p>  
-<button class="button" onclick="browseMarketplace()">
-  Explore Marketplace
-</button>
-<button class="button" onclick="showRegister()">
-  Create Trader Account
-</button>
+</header>  
 
-<button class="button" onclick="document.getElementById('referral').scrollIntoView({behavior:'smooth'})">
-  🤝 Refer a Trader
-</button>
+<section class="hero" id="home">
+
+  <h1>Connect. Trade. Grow.</h1>
+
+  <p>Your marketplace for discovering products, connecting with traders and growing businesses.</p>
+
+  <div class="hero-buttons">
+
+    <button class="button" onclick="browseMarketplace()">
+      Explore Marketplace
+    </button>
+
+    <button class="button" onclick="showRegister()">
+      Create Trader Account
+    </button>
+
+    <button class="button" onclick="document.getElementById('referral').scrollIntoView({behavior:'smooth'})">
+      🤝 Refer a Trader
+    </button>
+
+  </div>
 
 </section>
+
 <!-- BIZCONNECT MARKETPLACE PRODUCTS -->
   <a class="btn" href="#products"
    onclick="browseMarketplace();">
