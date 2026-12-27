@@ -1050,36 +1050,45 @@ async function showProfile() {
     return;
   }
 
-  const doc = await db.collection("traders")
-    .doc(user.uid).get();
+  try {
 
-  if (!doc.exists) {
-    alert("Seller profile not found.");
-    return;
+    const doc = await db.collection("traders")
+      .doc(user.uid).get();
+
+    if (!doc.exists) {
+      alert("Seller profile not found.");
+      return;
+    }
+
+    const seller = doc.data();
+
+    if (seller.profileImage) {
+      document.getElementById("sellerPhoto").src =
+        seller.profileImage;
+    }
+
+    document.getElementById("profileName").textContent =
+      seller.name || seller.traderName || "Seller";
+
+    document.getElementById("profileBusiness").textContent =
+      seller.business || seller.businessName || "";
+
+    document.getElementById("profilePhone").textContent =
+      seller.phone || seller.traderPhone || "";
+
+    document.getElementById("profileEmail").textContent =
+      user.email || "";
+
+    document.getElementById("profilePage").style.display =
+      "block";
+
+    document.getElementById("profilePage").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    alert("Profile error: " + error.message);
   }
-
-  if (seller.profileImage) {
-  document.getElementById("sellerPhoto").src =
-    seller.profileImage;
-}
-
-  document.getElementById("profileName").textContent =
-    seller.traderName || "Seller";
-
-  document.getElementById("profileBusiness").textContent =
-    seller.businessName || "";
-
-  document.getElementById("profilePhone").textContent =
-    seller.traderPhone || "";
-
-  document.getElementById("profileEmail").textContent =
-    user.email || "";
-
-  document.getElementById("profilePage").style.display = "block";
-
-  document.getElementById("profilePage").scrollIntoView({
-    behavior: "smooth"
-  });
 
 }
 async function editProfile() {
