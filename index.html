@@ -1221,19 +1221,8 @@ card.appendChild(deleteBtn);
 
   list.appendChild(card);
 
-});
 
-      const product = doc.data();
-
-      const item = document.createElement("p");
-
-      item.textContent =
-        (product.productName || product.name || "Product")
-        + " - UGX " + (product.price || 0);
-
-      list.appendChild(item);
-
-    });
+  });
 
   } catch (error) {
     list.textContent = "Error: " + error.message;
