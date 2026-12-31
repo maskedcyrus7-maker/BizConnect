@@ -917,11 +917,9 @@ I found your product on BizConnect.`;
 
     const phone = p.phone.replace(/\D/g, "");
 
-    window.open(
-      "https://wa.me/" + phone +
-      "?text=" + encodeURIComponent(message),
-      "_blank"
-    );
+    window.location.href =
+  "https://wa.me/" + phone +
+  "?text=" + encodeURIComponent(message);
   };
 
   card.appendChild(offerBtn);
