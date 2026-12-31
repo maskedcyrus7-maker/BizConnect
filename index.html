@@ -477,6 +477,11 @@ throw error;
 <a href="#" onclick="showProfile(); return false;">
   👤 Seller Profile
 </a>
+<a href="#" onclick="showNotifications(); return false;"
+   id="notificationBtn">
+   🔔 Notifications
+   <span id="notificationCount">0</span>
+</a>
 </nav>  
 </header>  
 
@@ -1642,7 +1647,43 @@ document.getElementById("referralForm").addEventListener("submit", async functio
     localStorage.setItem("bizReferralDate", new Date().toISOString());
   }
 })();
+
+function showNotifications() {
+
+  if (!auth.currentUser) {
+    alert("Please sign in as a trader first.");
+    showLogin();
+    return;
+  }
+
+  document.getElementById("appPage").style.display = "none";
+
+  document.getElementById("notificationPage").style.display = "block";
+
+}
+
+function closeNotifications() {
+
+  document.getElementById("notificationPage").style.display = "none";
+
+  document.getElementById("appPage").style.display = "block";
+
+}
 </script>
+<!-- NOTIFICATION PAGE -->
+<div id="notificationPage" style="display:none; padding:20px;">
+
+  <h2>🔔 Notifications</h2>
+
+  <div id="notificationList">
+    <p>📭 No notifications yet.</p>
+  </div>
+
+  <button onclick="closeNotifications()">
+    ⬅ Back
+  </button>
+
+</div>
 </body>
 <!-- SELLER PROFILE PAGE -->
 <section id="profilePage" style="display:none;">
