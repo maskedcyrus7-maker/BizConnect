@@ -898,6 +898,34 @@ location.className = "product-location";
 location.textContent = "Location: " + (p.location || "Uganda");
 
 card.append(img, videoContainer, name, price, cat, desc, business, location);
+if (p.phone) {
+  const offerBtn = document.createElement("button");
+
+  offerBtn.textContent = "💰 Make an Offer";
+  offerBtn.className = "offer-btn";
+
+  offerBtn.onclick = function() {
+    const amount = prompt("Enter your offer in UGX:");
+
+    if (!amount || !amount.trim()) return;
+
+    const message = `Hello, I am interested in your product: ${p.name}.
+
+My offer is UGX ${amount}.
+
+I found your product on BizConnect.`;
+
+    const phone = p.phone.replace(/\D/g, "");
+
+    window.open(
+      "https://wa.me/" + phone +
+      "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  };
+
+  card.appendChild(offerBtn);
+}
 const compareBtn = document.createElement("button");
 
 compareBtn.textContent = "⚖️ Compare";
