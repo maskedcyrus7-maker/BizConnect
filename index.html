@@ -943,6 +943,144 @@ location.textContent = "Location: " + (p.location || "Uganda");
 
 card.append(img, videoContainer, name, price, cat, desc, business, location);
 card.append(img, videoContainer, name, price, cat, desc, business, location);
+// CUSTOMER RATINGS AND REVIEWS
+const reviewBox = document.createElement("div");
+reviewBox.className = "review-box";
+
+const reviewTitle = document.createElement("h3");
+reviewTitle.textContent = "⭐ Customer Ratings & Reviews";
+
+const stars = document.createElement("div");
+stars.style.fontSize = "28px";
+
+let selectedRating = 0;
+
+for (let i = 1; i <= 5; i++) {
+  const star = document.createElement("span");
+  star.textContent = "☆";
+  star.style.cursor = "pointer";
+  star.style.marginRight = "5px";
+
+  star.onclick = function() {
+    selectedRating = i;
+
+    Array.from(stars.children).forEach((s, index) => {
+      s.textContent = index < i ? "★" : "☆";
+      s.style.color = "#f5b301";
+    });
+  };
+
+  stars.appendChild(star);
+}
+
+const reviewInput = document.createElement("textarea");
+reviewInput.placeholder = "Write your review...";
+reviewInput.maxLength = 500;
+reviewInput.style.width = "100%";
+
+const submitReview = document.createElement("button");
+submitReview.textContent = "Submit Review";
+
+const reviewMessage = document.createElement("p");
+
+const reviewList = document.createElement("div");
+
+submitReview.onclick = async function() {
+  try {
+    if (!selectedRating) {
+      alert("Please select a star rating.");
+      return;
+    }
+
+    const comment = reviewInput.value.trim();
+
+    if (!comment) {
+      alert("Please write your review.");
+      return;
+    }
+
+    if (!auth.currentUser) {
+      await auth.signInAnonymously();
+    }
+
+    const userId = auth.currentUser.uid;
+
+    const reviewId = p.id + "_" + userId;
+
+    await db.collection("reviews").doc(reviewId).set({
+      productId: p.id,
+      userId: userId,
+      rating: selectedRating,
+      comment: comment,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    reviewMessage.textContent = "Thank you! Your review was submitted.";
+    reviewInput.value = "";
+    selectedRating = 0;
+
+    Array.from(stars.children).forEach(s => {
+      s.textContent = "☆";
+    });
+
+    submitReview.disabled = true;
+    loadReviews();
+
+  } catch (error) {
+    console.error("Review submission failed:", error);
+    reviewMessage.textContent =
+      "Could not submit review. Please try again.";
+  }
+};
+
+async function loadReviews() {
+  reviewList.innerHTML = "";
+
+  const snapshot = await db.collection("reviews")
+    .where("productId", "==", p.id)
+    .get();
+
+  let total = 0;
+
+  snapshot.forEach(doc => {
+    const review = doc.data();
+    total += review.rating;
+
+    const item = document.createElement("p");
+    item.textContent =
+      "⭐".repeat(review.rating) + " — " + review.comment;
+
+    reviewList.appendChild(item);
+  });
+
+  if (snapshot.size > 0) {
+    const average = total / snapshot.size;
+
+    const summary = document.createElement("p");
+    summary.textContent =
+      "Average: " + average.toFixed(1) +
+      " / 5 (" + snapshot.size + " reviews)";
+
+    reviewList.prepend(summary);
+  } else {
+    reviewList.textContent = "No reviews yet.";
+  }
+}
+
+reviewBox.append(
+  reviewTitle,
+  stars,
+  reviewInput,
+  submitReview,
+  reviewMessage,
+  reviewList
+);
+
+card.appendChild(reviewBox);
+
+loadReviews().catch(error => {
+  console.error("Could not load reviews:", error);
+});
 
 // MAKE AN OFFER BUTTON
 if (p.phone) {
@@ -1588,13 +1726,17 @@ const firebaseConfig = {
   
 firebase.initializeApp(firebaseConfig);  
 const auth = firebase.auth();  
-auth.signInAnonymously()
-  .then(() => {
-    console.log("BizConnect visitor authentication ready.");
-  })
-  .catch(error => {
-    console.error("Anonymous authentication failed:", error);
-  });
+auth.onAuthStateChanged(user => {
+  if (!user) {
+    auth.signInAnonymously()
+      .then(() => {
+        console.log("BizConnect visitor ready.");
+      })
+      .catch(error => {
+        console.error("Visitor authentication failed:", error);
+      });
+  }
+});
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);  
 const db = firebase.firestore();  
 
