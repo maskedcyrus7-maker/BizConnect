@@ -426,6 +426,16 @@ item.appendChild(description);
 item.appendChild(price);
 const compareBtn = document.createElement("button");
 
+compareBtn.textContent = "⚖️ Compare";
+compareBtn.className = "button";
+
+compareBtn.onclick = function() {
+  addToCompare(product);
+};
+
+item.appendChild(compareBtn);
+const compareBtn = document.createElement("button");
+
 compareBtn.textContent = "Compare";
 
 compareBtn.onclick = function() {
