@@ -859,7 +859,12 @@ document.getElementById("productList");
   list.innerHTML = "<p>Loading products...</p>";  
   
   try {  
-    const products = await loadProducts();  
+    const products = await Promise.race([
+  loadProducts(),
+  new Promise((_, reject) =>
+    setTimeout(() => reject(new Error("Product loading timed out")), 15000)
+  )
+]);
   
     const searchInput = document.getElementById("search");  
     const filterInput = document.getElementById("filter");  
