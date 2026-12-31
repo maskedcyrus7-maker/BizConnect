@@ -329,6 +329,45 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
   object-fit: cover;
   border-radius: 12px;
 }
+.btn-55,
+.btn-55 *,
+.btn-55:after,
+.btn-55:before {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+
+.btn-55 {
+  background: linear-gradient(90deg, blue, red);
+  border-radius: 999px;
+  color: #000;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 900;
+  overflow: hidden;
+  padding: 1rem 1.5rem;
+  position: relative;
+  text-transform: uppercase;
+  min-height: 48px;
+  min-width: 150px;
+  margin: 6px 0;
+}
+
+.btn-55 span {
+  background: #1e293b;
+  border-radius: 999px;
+  color: #fff;
+  display: grid;
+  inset: 4px;
+  place-items: center;
+  position: absolute;
+  transition: background 0.3s;
+}
+
+.btn-55:hover span {
+  background: none;
+}
 </style>
 
 </head>  
@@ -898,11 +937,8 @@ location.className = "product-location";
 location.textContent = "Location: " + (p.location || "Uganda");
 
 card.append(img, videoContainer, name, price, cat, desc, business, location);
-if (p.phone) {
-  const offerBtn = document.createElement("button");
-
-  offerBtn.textContent = "💰 Make an Offer";
-  offerBtn.className = "offer-btn";
+offerBtn.innerHTML = "<span>💰 Make an Offer</span>";
+offerBtn.className = "btn-55";
 
   offerBtn.onclick = function() {
     const amount = prompt("Enter your offer in UGX:");
