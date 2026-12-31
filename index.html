@@ -444,18 +444,18 @@ productList.innerHTML =
 }
 }
 async function loadProducts() {
-try {
-const snapshot = await db.collection("products").get();
+  try {
+    const snapshot = await db.collection("products").get();
 
-return snapshot.docs.map(doc => ({  
-  id: doc.id,  
-  ...doc.data()  
-}));
+    return snapshot.docs.map(doc => ({
+      ...doc.data(),
+      id: doc.id
+    }));
 
-} catch (error) {
-console.error("Firebase loading error:", error);
-throw error;
-}
+  } catch (error) {
+    console.error("Firebase loading error:", error);
+    throw error;
+  }
 }
 
 </script> 
@@ -1435,6 +1435,51 @@ async function sellerSignOut() {
 document.addEventListener("DOMContentLoaded", function () {
   displayProducts();
 });
+async function loadNotifications() {
+
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const list = document.getElementById("notificationList");
+
+  list.innerHTML = "<p>Loading notifications...</p>";
+
+  try {
+
+    const snapshot = await db.collection("traders")
+      .doc(user.uid)
+      .collection("notifications")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    list.innerHTML = "";
+
+    if (snapshot.empty) {
+      list.innerHTML = "<p>📭 No notifications yet.</p>";
+      return;
+    }
+
+    snapshot.forEach(doc => {
+
+      const data = doc.data();
+
+      const item = document.createElement("p");
+
+      item.textContent = "🔔 " + data.message;
+
+      list.appendChild(item);
+
+    });
+
+  } catch (error) {
+
+    list.textContent = "Unable to load notifications.";
+
+    console.error(error);
+
+  }
+
+}
 </script>
 
 
@@ -1660,13 +1705,7 @@ function showNotifications() {
 
   document.getElementById("notificationPage").style.display = "block";
 
-}
-
-function closeNotifications() {
-
-  document.getElementById("notificationPage").style.display = "none";
-
-  document.getElementById("appPage").style.display = "block";
+  loadNotifications();
 
 }
 </script>
