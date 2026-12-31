@@ -898,6 +898,16 @@ location.className = "product-location";
 location.textContent = "Location: " + (p.location || "Uganda");
 
 card.append(img, videoContainer, name, price, cat, desc, business, location);
+const compareBtn = document.createElement("button");
+
+compareBtn.textContent = "⚖️ Compare";
+compareBtn.className = "compare-btn";
+
+compareBtn.onclick = function() {
+  addToCompare(p);
+};
+
+card.appendChild(compareBtn);
   
       if (p.phone) {  
         const contact = document.createElement("a");  
