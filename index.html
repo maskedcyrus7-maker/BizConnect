@@ -1,6 +1,15 @@
 
 <!DOCTYPE html>  <html lang="en">  
 <head>  
+
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#090b12">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
 <title>BizConnect | Global Marketplace</title>  
@@ -1960,6 +1969,21 @@ function showNotifications() {
   </button>
 
 </div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(function(registration) {
+        console.log("BizConnect app is ready:", registration.scope);
+      })
+      .catch(function(error) {
+        console.error("Service Worker failed:", error);
+      });
+  });
+}
+</script>
+
 </body>
 <!-- SELLER PROFILE PAGE -->
 <section id="profilePage" style="display:none;">
